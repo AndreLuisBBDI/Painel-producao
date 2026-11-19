@@ -287,9 +287,62 @@ td .cel-sub.nw,.cel-sub.nw{white-space:nowrap;}
   nav.tabs{padding:0 8px;}
   main{padding:22px 16px 60px;}
 }
+/* ---- login, permissões, avisos e notificações (19/11/2026) ---- */
+body:not(.logado) .topbar, body:not(.logado) main{display:none;}
+body.papel-auxiliar .so-lider, body.papel-auxiliar .del-btn{display:none!important;}
+body.papel-auxiliar #tblGrupoMeta input{pointer-events:none;background:transparent;border-color:transparent;}
+.auth-overlay{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px;background:var(--bg);overflow:auto;}
+.auth-card{width:100%;max-width:400px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:28px 26px;box-shadow:0 10px 30px rgba(0,0,0,.08);}
+.auth-topo{display:flex;align-items:center;gap:12px;margin-bottom:20px;}
+.auth-topo strong{display:block;font-family:var(--f-titulo);font-size:18px;color:var(--text);}
+.auth-topo span{font-size:13px;color:var(--text-muted);}
+.auth-card .field{margin-bottom:12px;}
+.auth-card .btn{width:100%;}
+.auth-card p{font-size:14px;color:var(--text);margin:0 0 12px;line-height:1.5;}
+.auth-msg{margin-top:12px;font-size:13px;padding:9px 11px;border-radius:7px;background:var(--bad-bg);color:var(--bad);}
+.auth-msg.ok{background:var(--good-bg);color:var(--good);}
+.auth-link{background:none;border:none;padding:0;margin-top:14px;font:inherit;font-size:13px;color:var(--navy);cursor:pointer;}
+.auth-link:hover{text-decoration:underline;}
+.auth-chip{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border);color:var(--text);white-space:nowrap;}
+.btn-acao{background:none;border:1px solid var(--border);color:var(--navy);padding:4px 10px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;font-family:inherit;}
+.btn-acao:hover{background:var(--surface-2);}
+.btn-acao:disabled{opacity:.5;cursor:default;}
+.ui-modal-fundo{position:fixed;inset:0;z-index:1100;background:rgba(10,20,40,.45);display:flex;align-items:center;justify-content:center;padding:16px;}
+.ui-modal{width:100%;max-width:520px;max-height:90vh;overflow:auto;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px;}
+.ui-modal h3{margin:0 0 8px;font-family:var(--f-titulo);font-size:17px;color:var(--text);}
+.ui-modal .field{margin-top:12px;}
+.ui-modal textarea{width:100%;min-height:70px;background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:7px;padding:8px;font:inherit;box-sizing:border-box;}
+.ui-modal-texto{font-size:14px;color:var(--text);line-height:1.5;white-space:pre-line;}
+.ui-modal-botoes{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap;}
+.ui-modal-botoes .btn{margin-top:0;}
+.ui-modal-erro{margin-top:10px;font-size:13px;color:var(--bad);}
+.ui-modal-erro:empty{display:none;}
+.ui-toast-pilha{position:fixed;right:16px;bottom:16px;z-index:1200;display:flex;flex-direction:column;gap:8px;max-width:min(380px,calc(100vw - 32px));}
+.ui-toast{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--warn);border-radius:8px;padding:12px 14px;font-size:13px;color:var(--text);box-shadow:0 6px 20px rgba(0,0,0,.12);line-height:1.45;}
+.ui-toast strong{display:block;margin-bottom:3px;}
+.ui-toast .ui-toast-botoes{display:flex;gap:8px;margin-top:8px;}
+.sino-wrap{position:relative;display:inline-flex;}
+#btnSino{margin-top:0;position:relative;}
+.sino-cont{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--bad);color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center;box-sizing:border-box;}
+.sino-painel{position:fixed;z-index:900;width:min(380px,calc(100vw - 32px));max-height:min(460px,70vh);overflow:auto;background:var(--surface);border:1px solid var(--border);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.15);}
+.sino-topo{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--border);font-size:13px;font-weight:600;color:var(--text);position:sticky;top:0;background:var(--surface);}
+.sino-item{padding:10px 12px;border-bottom:1px solid var(--border);font-size:13px;color:var(--text);cursor:pointer;line-height:1.4;}
+.sino-item:hover{background:var(--surface-2);}
+.sino-item.nova{border-left:3px solid var(--navy);}
+.sino-item .quando{font-size:11px;color:var(--text-muted);margin-top:3px;}
+.sino-item .quando a{color:var(--navy);}
+.sino-item .texto{color:var(--text-muted);margin-top:2px;}
+.pt-grupo td{background:var(--surface-2);cursor:pointer;}
+.pt-item td{font-size:12.5px;}
+.num-neg{color:var(--bad);font-weight:600;}
+.resumo-tbl{width:100%;font-size:13px;border-collapse:collapse;margin-top:8px;}
+.resumo-tbl td{padding:7px 4px;border-top:1px solid var(--border);vertical-align:top;}
 </style>
 </head>
 <body>
+
+<div class="auth-overlay" id="authOverlay"><div class="auth-card" id="authCorpo"><p style="color:var(--text-muted);">Carregando…</p></div></div>
+<div class="ui-toast-pilha" id="uiToasts" aria-live="polite"></div>
 
 <header class="topbar">
   <div class="topbar-inner">
@@ -301,23 +354,31 @@ td .cel-sub.nw,.cel-sub.nw{white-space:nowrap;}
       </div>
     </div>
     <div class="month-select">
-      <label style="font-size:13px;color:var(--text-muted);">Você é:</label>
-      <select id="selIdentidade"></select>
+      <label style="display:none;font-size:13px;color:var(--text-muted);">Você é:</label>
+      <select id="selIdentidade" style="display:none;"></select>
+      <span class="auth-chip" id="authChip"></span>
       <select id="filterMonth"></select>
       <input type="number" id="filterYear" min="2020" max="2100" style="width:90px">
       <button class="btn secondary btn-sm" id="btnTema" style="margin-top:0;">🌙 Escuro</button>
       <span id="presencaSelo" title="Quem está no painel agora" style="font-size:12px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;color:var(--text-muted);cursor:pointer;"></span>
       <span id="nuvemSelo" title="Estado da sincronização" style="font-size:12px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;color:var(--text-muted);"></span>
+      <span class="sino-wrap">
+        <button class="btn secondary btn-sm" id="btnSino" title="Notificações" aria-label="Notificações">🔔<span class="sino-cont" id="sinoCont" style="display:none;"></span></button>
+      </span>
+      <button class="btn secondary btn-sm" id="btnTrocarSenha" style="margin-top:0;" title="Trocar minha senha">Senha</button>
+      <button class="btn secondary btn-sm" id="btnSair" style="margin-top:0;">Sair</button>
     </div>
   </div>
   <nav class="tabs">
     <button data-view="dashboard" class="active">Painel</button>
-    <button data-view="lancamentos">Lançamentos</button>
+    <button data-view="lancamentos" class="so-lider">Lançamentos</button>
     <button data-view="pedidos">Pedidos</button>
+    <button data-view="protheus">Pedidos Protheus</button>
     <button data-view="desempenho">Desempenho</button>
     <button data-view="demandas">Demandas</button>
-    <button data-view="config">Configurações</button>
-    <button data-view="logs">Logs</button>
+    <button data-view="config" class="so-lider">Configurações</button>
+    <button data-view="usuarios" class="so-lider">Usuários</button>
+    <button data-view="logs" class="so-lider">Logs</button>
   </nav>
 </header>
 
@@ -415,7 +476,7 @@ td .cel-sub.nw,.cel-sub.nw{white-space:nowrap;}
   </section>
 
   <!-- =============== LANÇAMENTOS =============== -->
-  <section class="view" id="view-lancamentos">
+  <section class="view so-lider" id="view-lancamentos">
     <h2 class="section-title">Importar arquivo diário (TOTVS)</h2>
     <p class="note" data-resumo="Solte aqui o relatório de bipagem do TOTVS: o painel lança tudo sozinho, sem duplicar.">Exporte o relatório de bipagem do TOTVS (mesmo formato do arquivo "GESTAO") e solte aqui. O sistema identifica colaborador, grupo e data de cada linha, agrupa automaticamente por dia, e lança tudo sozinho — sem precisar digitar nada. Se importar o mesmo dia duas vezes, a segunda importação substitui a primeira (não duplica).</p>
     <div class="form-card">
@@ -456,9 +517,9 @@ td .cel-sub.nw,.cel-sub.nw{white-space:nowrap;}
 
   <!-- =============== PEDIDOS (controle de prazo) =============== -->
   <section class="view" id="view-pedidos">
-    <h2 class="section-title">Registrar atendimento do dia</h2>
-    <p class="note" data-resumo="Registre o ciclo de cada dia de pedidos para medir o prazo real de entrega.">Registre o ciclo completo de um dia de atendimento: quando os pedidos chegaram, quando o relatório foi liberado, e quando produção + separação terminaram. Isso mede o prazo real de entrega — diferente da aba Lançamentos, que mede peças por colaborador.</p>
-    <div class="form-card">
+    <h2 class="section-title so-lider">Registrar atendimento do dia</h2>
+    <p class="note so-lider" data-resumo="Registre o ciclo de cada dia de pedidos para medir o prazo real de entrega.">Registre o ciclo completo de um dia de atendimento: quando os pedidos chegaram, quando o relatório foi liberado, e quando produção + separação terminaram. Isso mede o prazo real de entrega — diferente da aba Lançamentos, que mede peças por colaborador.</p>
+    <div class="form-card so-lider">
       <div class="form-grid">
         <div class="field"><label>Data</label><input type="date" id="pData"></div>
         <div class="field"><label>Hora que os pedidos caíram</label><input type="time" id="pChegada"></div>
@@ -489,7 +550,7 @@ td .cel-sub.nw,.cel-sub.nw{white-space:nowrap;}
       <div class="kpi-card" id="kpiPrazoCard"><div class="label">Dias dentro do prazo</div><div class="value" id="kpiPrazo">0%</div><div class="sub">vs. meta configurada abaixo</div></div>
     </div>
 
-    <div class="form-card">
+    <div class="form-card so-lider">
       <p class="note" data-resumo="Define o que é pedido grande, médio e pequeno, cada um com sua meta de prazo." style="margin-top:0;">Defina a partir de quantas peças um pedido é "grande" e até quantas é "pequeno" — tudo que ficar no meio vira "médio", com sua própria meta. Assim nenhum pedido fica sem meta de prazo.</p>
       <div class="form-grid">
         <div class="field"><label>A partir de quantas peças é "grande"</label><input type="number" id="limiarGrandeInput" min="1"></div>
@@ -521,7 +582,7 @@ td .cel-sub.nw,.cel-sub.nw{white-space:nowrap;}
   <section class="view" id="view-desempenho">
     <h2 class="section-title">Como o time está hoje?</h2>
     <p class="note" data-resumo="Clique no emoji que melhor representa o dia da equipe.">Um termômetro rápido do clima da equipe — clique no emoji que melhor representa o dia. Fica registrado com a data, pra você acompanhar a tendência ao longo do mês.</p>
-    <div class="form-card">
+    <div class="form-card so-lider">
       <div class="form-grid">
         <div class="field" style="max-width:200px;"><label>Data</label><input type="date" id="climaData"></div>
       </div>
@@ -537,7 +598,7 @@ td .cel-sub.nw,.cel-sub.nw{white-space:nowrap;}
 
     <h2 class="section-title">Observações e pareceres</h2>
     <p class="note" data-resumo="Anotações sobre a equipe ou sobre uma pessoa específica.">Espaço para anotar como o pessoal está se saindo — destaques de comportamento, pontos de atenção, ou uma avaliação geral do time. Pode ser sobre uma pessoa específica ou sobre a equipe como um todo.</p>
-    <div class="form-card">
+    <div class="form-card so-lider">
       <div class="form-grid">
         <div class="field"><label>Data</label><input type="date" id="obsData"></div>
         <div class="field"><label>Sobre</label><select id="obsSobre"><option value="">Equipe geral</option></select></div>
@@ -571,7 +632,7 @@ td .cel-sub.nw,.cel-sub.nw{white-space:nowrap;}
 
     <h2 class="section-title">Justificativas do dia</h2>
     <p class="note" data-resumo="Registre o motivo quando a meta do dia não for batida.">Registre o motivo quando a meta não for batida (ou marque que deve ser considerada cumprida mesmo assim, como no caso de dias com produção exclusiva de itens mais demorados). A justificativa aparece junto do dia correspondente na tabela de cumprimento de meta logo abaixo.</p>
-    <div class="form-card">
+    <div class="form-card so-lider">
       <div class="form-grid">
         <div class="field"><label>Data</label><input type="date" id="jData"></div>
         <div class="field" style="grid-column:span 2;"><label>Motivo</label><input type="text" id="jMotivo" placeholder="Ex: falta de internet pela manhã"></div>
@@ -586,6 +647,25 @@ td .cel-sub.nw,.cel-sub.nw{white-space:nowrap;}
       <table>
         <thead><tr><th>Data</th><th>Motivo</th><th>Meta considerada cumprida?</th><th></th></tr></thead>
         <tbody id="tblJustificativas"></tbody>
+      </table>
+    </div>
+
+    <h2 class="section-title so-lider">Dispensas de meta</h2>
+    <p class="note so-lider" data-resumo="Dias em que a pessoa não tem meta: férias, folga, atestado, treinamento.">No resumo diário de produtividade, quem está dispensado aparece como "dispensado" e não como "meta não atingida". Vale para um dia ou para um intervalo.</p>
+    <div class="form-card so-lider">
+      <div class="form-grid">
+        <div class="field"><label>Pessoa</label><select id="dispNome"></select></div>
+        <div class="field"><label>De</label><input type="date" id="dispDe"></div>
+        <div class="field"><label>Até (opcional)</label><input type="date" id="dispAte"></div>
+        <div class="field" style="grid-column:span 2;"><label>Motivo</label><input type="text" id="dispMotivo" maxlength="200" placeholder="Ex: férias, atestado, treinamento"></div>
+      </div>
+      <button class="btn" id="btnAddDispensa" style="margin-top:14px;">Registrar dispensa</button>
+      <span id="dispensaMsg" style="margin-left:14px;color:var(--text-muted);font-size:13px;"></span>
+    </div>
+    <div class="table-wrap so-lider">
+      <table>
+        <thead><tr><th>Pessoa</th><th>Período</th><th>Motivo</th><th>Registrada por</th><th></th></tr></thead>
+        <tbody id="tblDispensas"></tbody>
       </table>
     </div>
 
@@ -613,12 +693,12 @@ td .cel-sub.nw,.cel-sub.nw{white-space:nowrap;}
         <div class="field field-larga"><label>Demanda</label><select id="dDemanda"></select></div>
         <div class="field"><label>Data</label><input type="date" id="dData"></div>
         <div class="field"><label>Hora início</label><input type="time" id="dInicio"></div>
-        <div class="field"><label>Hora fim</label><input type="time" id="dFim"></div>
+        <div class="field" id="dFimWrap"><label>Hora fim</label><input type="time" id="dFim"></div>
+        <div class="field" id="dPrevistoWrap" style="display:none;"><label>Previsão de término</label><input type="time" id="dPrevisto"></div>
         <div class="field"><label>Status</label>
           <select id="dStatus">
             <option value="Concluída">Concluída</option>
             <option value="Em andamento">Em andamento</option>
-            <option value="Atrasada">Atrasada</option>
           </select>
         </div>
       </div>
@@ -631,10 +711,10 @@ td .cel-sub.nw,.cel-sub.nw{white-space:nowrap;}
     </div>
 
     <h2 class="section-title">Demandas em andamento</h2>
-    <p class="note" data-resumo="Demandas em andamento ficam aqui até alguém informar a hora de término.">Quando uma demanda fica "Em andamento", ela aparece aqui até você indicar a hora que terminou. Preencha a hora fim e clique em "Concluir" para marcar como feita.</p>
+    <p class="note" data-resumo="Demandas em andamento ficam aqui até alguém informar a hora de término.">Quando uma demanda fica "Em andamento", ela aparece aqui até você indicar a hora que terminou. Preencha a hora fim e clique em "Concluir". Seis minutos antes da previsão o painel lembra de registrar o término (o aviso não conclui nada sozinho). O que não for concluído até o encerramento do dia vira <strong>atrasada</strong>, e só a líder regulariza. Horas em andamento ou atrasadas não contam nos indicadores.</p>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Data</th><th>Colaborador</th><th>Demanda</th><th class="num">Hora início</th><th>Hora fim</th><th></th></tr></thead>
+        <thead><tr><th>Data</th><th>Colaborador</th><th>Demanda</th><th class="num">Hora início</th><th class="num">Previsão</th><th>Hora fim</th><th></th></tr></thead>
         <tbody id="tblEmAndamento"></tbody>
       </table>
     </div>
@@ -668,10 +748,20 @@ td .cel-sub.nw,.cel-sub.nw{white-space:nowrap;}
     </div>
 
     <h2 class="section-title">Atrasos registrados</h2>
+    <p class="note" data-resumo="Atraso não se apaga: a líder regulariza com justificativa.">Demanda que não foi concluída até o encerramento do dia vira atrasada sozinha, e o registro do atraso nunca é apagado. A líder regulariza com justificativa; se a demanda terminou no dia, ela informa o horário real e a demanda passa a contar nos indicadores. Quem executou pode pedir ajuste.</p>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Data</th><th>Colaborador</th><th>Demanda</th><th>Motivo</th><th></th></tr></thead>
+        <thead><tr><th>Data</th><th>Colaborador</th><th>Demanda</th><th>Motivo</th><th>Situação</th><th></th></tr></thead>
         <tbody id="tblAtrasos"></tbody>
+      </table>
+    </div>
+
+    <h2 class="section-title">Pedidos de ajuste</h2>
+    <p class="note" data-resumo="Correções pedidas em demandas já finalizadas.">Demanda finalizada fica travada. Quem precisa corrigir horário, data ou demanda clica em "Solicitar ajuste" e explica o motivo; a líder é avisada no sino e aprova ou recusa. Fica registrado quem pediu, quando, a justificativa, o antes e o depois.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Pedido em</th><th>Quem pediu</th><th>Demanda</th><th>Mudança pedida</th><th>Justificativa</th><th>Status</th><th></th></tr></thead>
+        <tbody id="tblAjustes"></tbody>
       </table>
     </div>
 
@@ -701,7 +791,7 @@ td .cel-sub.nw,.cel-sub.nw{white-space:nowrap;}
   </section>
 
   <!-- =============== CONFIG =============== -->
-  <section class="view" id="view-config">
+  <section class="view so-lider" id="view-config">
     <h2 class="section-title">Equipe e demandas de cada um</h2>
     <p class="note" data-resumo="Cadastro da equipe: demandas fixas, outros nomes e desativação sem perder histórico.">Cadastre aqui as demandas fixas de cada colaborador (separadas por vírgula) — isso alimenta o seletor de demanda na aba Demandas e mostra quais demandas ainda não tiveram nenhum registro no mês. <strong>Outros nomes</strong> são os jeitos como a mesma pessoa aparece nos registros: o login do TOTVS ("Pedro" para pedro.silva) ou um nome antigo. Trocar o nome não perde nada: o nome anterior passa para "outros nomes" e os registros continuam dela. <strong>Desativar</strong> tira a pessoa das listas de escolha ("Você é", Demandas, Observações) e mantém todo o histórico. <strong>Excluir</strong> só é possível para quem não tem nenhum registro; com histórico, o painel oferece desativar.</p>
     <div class="table-wrap rolavel">
@@ -761,6 +851,7 @@ td .cel-sub.nw,.cel-sub.nw{white-space:nowrap;}
         <div class="field"><label>Meta diária dos grupos-base (un/dia)</label><input type="number" id="metaBaseUnidades" min="0"></div>
         <div class="field"><label>Mínimo de horas trabalhadas por dia</label><input type="number" id="metaHorasMinDia" min="0" step="0.5"></div>
         <div class="field"><label>Jornada de trabalho real (h/dia) — acima disso, avisa pra conferir</label><input type="number" id="horasMaxDiaInput" min="0" step="0.1"></div>
+        <div class="field"><label>Encerramento do expediente (horário de Brasília) — demanda em andamento vira atrasada 15 min depois</label><input type="time" id="horaEncerramentoInput"></div>
       </div>
       <button class="btn secondary btn-sm" id="btnSaveMetasProducao" style="margin-top:14px;">Salvar configurações gerais</button>
     </div>
@@ -836,9 +927,9 @@ td .cel-sub.nw,.cel-sub.nw{white-space:nowrap;}
   </section>
 
   <!-- =============== LOGS (quem fez o quê, e quem está aqui agora) =============== -->
-  <section class="view" id="view-logs">
+  <section class="view so-lider" id="view-logs">
     <h2 class="section-title">Quem está no painel agora</h2>
-    <p class="note" data-resumo="Quem está com o painel aberto agora.">É o mesmo que a bolinha verde lá em cima mostra. Aparece quem abriu o painel <strong>e escolheu o nome</strong> no alto da tela — sem nome escolhido não dá para saber quem é. Quem fecha a aba some na hora; quem perde a internet some em cerca de um minuto e meio.</p>
+    <p class="note" data-resumo="Quem está com o painel aberto agora.">É o mesmo que a bolinha verde lá em cima mostra. Aparece quem entrou no painel com o próprio login. Quem fecha a aba some na hora; quem perde a internet some em cerca de um minuto e meio.</p>
     <div class="form-card" id="presencaLista" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;"></div>
 
     <h2 class="section-title">Registro de atividade</h2>
@@ -855,6 +946,56 @@ td .cel-sub.nw,.cel-sub.nw{white-space:nowrap;}
       <table>
         <thead><tr><th>Data e hora</th><th>Quem</th><th>Ação</th><th>Detalhe</th></tr></thead>
         <tbody id="tblLogs"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- =============== USUÁRIOS =============== -->
+  <section class="view so-lider" id="view-usuarios">
+    <h2 class="section-title">Usuários e permissões</h2>
+    <p class="note" data-resumo="Cada pessoa entra com o próprio e-mail e senha. Só a líder mexe aqui.">Cada pessoa entra com o próprio e-mail e senha, sem senha compartilhada. A <strong>líder</strong> vê tudo, lança, configura, regulariza atrasos e decide os pedidos de ajuste. O <strong>auxiliar</strong> registra, inicia e finaliza as próprias demandas e pede ajuste quando precisa corrigir uma demanda finalizada. Ao criar um acesso, o painel gera uma senha provisória para você passar à pessoa; no primeiro acesso ela cria a dela. Quem já tem conta no painel do abastecimento entra com a mesma senha de lá.</p>
+    <div class="form-card">
+      <div class="form-grid">
+        <div class="field field-larga"><label>Pessoa (cadastro da equipe)</label><select id="uNome"></select></div>
+        <div class="field field-larga"><label>E-mail</label><input type="email" id="uEmail" placeholder="nome@exemplo.com" autocomplete="off"></div>
+        <div class="field"><label>Perfil</label><select id="uPapel"><option value="auxiliar">Auxiliar</option><option value="lider">Líder</option></select></div>
+      </div>
+      <button class="btn" id="btnCriarUsuario">Criar acesso</button>
+      <span id="usuarioMsg" style="margin-left:14px;color:var(--text-muted);font-size:13px;"></span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Nome</th><th>E-mail</th><th>Perfil</th><th>Situação</th><th>Último acesso</th><th></th></tr></thead>
+        <tbody id="tblUsuarios"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- =============== PEDIDOS PROTHEUS =============== -->
+  <section class="view" id="view-protheus">
+    <h2 class="section-title">Pedidos do Protheus (relatório 0101)</h2>
+    <p class="note" data-resumo="Itens dos pedidos lidos da planilha do Protheus, de hora em hora.">O servidor lê a aba "RELATÓRIO 0101" da planilha do Protheus de hora em hora e guarda cada item de pedido (filial, pedido e item). O status aparece exatamente como está na planilha: "Não produzir" não é liberado. Demanda vinculada, justificativa do bloqueio, responsável e observação são preenchidos aqui e não se perdem quando a planilha muda. Item que sai da planilha fica marcado como "saiu", sem apagar o histórico.</p>
+    <div class="form-card" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px;">
+      <span id="ptSync" style="font-size:13px;color:var(--text-muted);">Última sincronização: —</span>
+      <button class="btn secondary btn-sm so-lider" id="btnPtVerificar" style="margin-top:0;">Verificar atualização</button>
+      <span id="ptMsg" style="font-size:13px;color:var(--text-muted);"></span>
+    </div>
+    <div class="kpi-grid kpi-4" id="ptKpis"></div>
+    <div class="form-card" style="margin-bottom:16px;">
+      <div class="form-grid">
+        <div class="field field-larga"><label>Buscar (pedido, cliente, produto)</label><input type="text" id="ptBusca" placeholder="Digite para filtrar"></div>
+        <div class="field"><label>Status na planilha</label><select id="ptStatus"></select></div>
+        <div class="field"><label>Transporte</label><select id="ptTransp"></select></div>
+      </div>
+      <div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:13px;">
+        <label style="display:flex;gap:6px;align-items:center;"><input type="checkbox" id="ptSemDemanda" style="width:auto;"> Só itens sem demanda vinculada</label>
+        <label style="display:flex;gap:6px;align-items:center;"><input type="checkbox" id="ptSaidos" style="width:auto;"> Mostrar itens que saíram da planilha (últimos 7 dias)</label>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Pedido</th><th>Cliente / produto</th><th class="num">Itens</th><th class="num">Qt. liberada</th><th>Status</th><th>Entrega / liberação</th><th>Acompanhamento</th></tr></thead>
+        <tbody id="tblProtheus"></tbody>
       </table>
     </div>
   </section>
@@ -940,6 +1081,13 @@ function nomesEquipeCompleta(){
 
 function renderIdentidade(){
   const sel = document.getElementById("selIdentidade");
+  if(authPerfil){
+    /* com login, quem é quem vem da conta, não de uma lista na tela */
+    try{ localStorage.setItem(IDENTIDADE_KEY, authPerfil.nome); }catch(e){}
+    sel.innerHTML = `<option value="${esc(authPerfil.nome)}" selected>${esc(authPerfil.nome)}</option>`;
+    aplicarIdentidadeNosFormularios();
+    return;
+  }
   let atual = localStorage.getItem(IDENTIDADE_KEY) || "";
   if(atual){
     const p = pessoaDoNome(atual);
@@ -958,7 +1106,15 @@ function aplicarIdentidadeNosFormularios(){
   const nome = localStorage.getItem(IDENTIDADE_KEY);
   if(!nome) return;
   const selColab = document.getElementById("dColaborador");
-  if(selColab && Array.from(selColab.options).some(o=>o.value===nome)){
+  if(selColab && ehAuxiliar()){
+    /* auxiliar registra só as próprias demandas */
+    let opc = Array.from(selColab.options).find(o=>o.value===nome) || Array.from(selColab.options).find(o=>mesmaPessoa(o.value, nome));
+    if(!opc){ opc = new Option(nome, nome); selColab.add(opc); }
+    selColab.value = opc.value;
+    selColab.disabled = true;
+    atualizarDemandasSelect();
+  }else if(selColab && Array.from(selColab.options).some(o=>o.value===nome)){
+    selColab.disabled = false;
     selColab.value = nome;
     atualizarDemandasSelect();
   }
@@ -1028,6 +1184,7 @@ function defaultState(){
       {nome:"Pedro Henrique", setor:"Produção", nivel:"Auxiliar - Júnior", demandas:"Produção de itens"},
     ],
     demandasLog: [],
+    dispensas: [],
     equipeProducao: ["Danielly","Samira","Arthur","Felipe","Kauan","Pedro","Marcos","Dieniffer"],
     horasProducaoNomes: ["Kauan","Felipe","Arthur","Pedro"],
     horasGestaoNomes: ["Danielly","Samira"],
@@ -1131,6 +1288,7 @@ function migrarEstado(parsed){
     if(!parsed.justificativas) parsed.justificativas = defaultState().justificativas;
     if(!parsed.observacoesEquipe) parsed.observacoesEquipe = [];
     if(!parsed.climaEquipe) parsed.climaEquipe = [];
+    if(!Array.isArray(parsed.dispensas)) parsed.dispensas = [];
     parsed.lancamentos = normalizarIdsImportados(parsed.lancamentos);
     return parsed;
   }catch(e){
@@ -1185,7 +1343,7 @@ const NUVEM_REV_KEY  = STORAGE_KEY + "_rev";
    pode ser fundido item a item; o resto é comparado inteiro. */
 const NUVEM_COLECOES = {
   lancamentos:"id", pedidosDiarios:"id", demandasLog:"id", justificativas:"id",
-  observacoesEquipe:"id", climaEquipe:"id", grupos:"nome", gruposFinos:"codigo"
+  observacoesEquipe:"id", climaEquipe:"id", dispensas:"id", grupos:"nome", gruposFinos:"codigo"
 };
 
 let nuvemSb = null;
@@ -1204,7 +1362,7 @@ let nuvemConflitos = 0;
 function nuvemIgual(a,b){ try{ return JSON.stringify(a) === JSON.stringify(b); }catch(e){ return false; } }
 
 function nuvemQuemSou(){
-  return localStorage.getItem(IDENTIDADE_KEY) || "sem nome";
+  return (authPerfil && authPerfil.nome) || localStorage.getItem(IDENTIDADE_KEY) || "sem nome";
 }
 
 /* Fusão de uma lista com chave, olhando os três lados. Ausência na base
@@ -1354,7 +1512,7 @@ function nuvemPintar(){
 }
 
 async function nuvemCriar(){
-  if(nuvemCriando) return false;
+  if(nuvemCriando || !ehLider()) return false;
   nuvemCriando = true;
   try{
     semearHistorico();   // nuvem vazia: este PC é o primeiro, leva o histórico
@@ -1411,7 +1569,9 @@ async function nuvemPuxar(forcar){
        e é contra o original que se decide se há algo a devolver. */
     const cru = JSON.parse(JSON.stringify(cheio.data.dados));
     const remoto = migrarEstado(cheio.data.dados);
-    state = nuvemFundirEstado(nuvemBase, state, remoto);
+    /* o auxiliar não grava o estado direto (grava pelas funções do banco):
+       para ele a nuvem é a verdade, sem fusão com o que estiver no PC */
+    state = ehLider() ? nuvemFundirEstado(nuvemBase, state, remoto) : remoto;
     /* guarda o documento CRU: a base é o que a linha contém, não a leitura
        já limpa dela. Guardando a versão limpa, nuvemEnviar compararia limpo
        com limpo, concluiria "nada mudou" e a linha ficaria suja para sempre. */
@@ -1435,7 +1595,7 @@ async function nuvemPuxar(forcar){
 }
 
 async function nuvemEnviar(){
-  if(!nuvemSb) return;
+  if(!nuvemSb || !ehLider()) return;   // auxiliar grava pelas funções do banco
   if(nuvemGravando){ nuvemNaFila = true; return; }
   /* Nada mudou desde a última troca com a nuvem: não gera revisão à toa
      (o próprio semear já grava, e cada revisão guarda uma cópia inteira). */
@@ -1514,7 +1674,7 @@ async function nuvemSobrepor(){
 }
 
 function nuvemAgendarEnvio(ms){
-  if(!nuvemSb) return;
+  if(!nuvemSb || !ehLider()) return;
   clearTimeout(nuvemTimer);
   nuvemTimer = setTimeout(()=>{ nuvemTimer = null; nuvemEnviar(); }, ms === undefined ? 700 : ms);
 }
@@ -1525,7 +1685,8 @@ async function nuvemIniciar(){
     nuvemFase = "local"; semearHistorico(); renderAll(); nuvemPintar(); return;
   }
   try{
-    nuvemSb = window.supabase.createClient(NUVEM_URL, NUVEM_KEY, { auth:{ persistSession:false } });
+    /* o mesmo cliente do login: tudo vai ao banco com a sessão de quem entrou */
+    nuvemSb = authSb || window.supabase.createClient(NUVEM_URL, NUVEM_KEY, { auth:{ persistSession:false } });
   }catch(e){
     console.warn("[nuvem] não consegui criar o cliente:", e);
     nuvemFase = "local"; semearHistorico(); renderAll(); nuvemPintar(); return;
@@ -1603,7 +1764,12 @@ const LOG_ROTULOS = {
   "capacidade":"Capacidade",
   "metas":"Metas",
   "pessoa":"Cadastro de pessoas",
-  "demanda":"Demanda editada"
+  "demanda":"Demanda",
+  "regularizacao":"Regularização",
+  "ajuste":"Pedido de ajuste",
+  "usuario":"Usuários",
+  "dispensa":"Dispensa de meta",
+  "pedido":"Pedidos Protheus"
 };
 /* hasOwnProperty e não LOG_ROTULOS[a]: uma ação gravada como "__proto__"
    devolveria um objeto em vez de texto. */
@@ -1762,7 +1928,7 @@ function renderPresenca(){
   const caixa = document.getElementById("presencaLista");
   if(!caixa) return;
   caixa.innerHTML = presencaLista.length === 0
-    ? '<div class="empty"><div class="display">Ninguém online</div>Quem abrir o painel e escolher o nome aparece aqui em até 30 segundos.</div>'
+    ? '<div class="empty"><div class="display">Ninguém online</div>Quem entrar no painel aparece aqui em até 30 segundos.</div>'
     : presencaLista.map(p =>
         '<span class="presenca-chip"><span class="ponto verde"></span>' + esc(p.quem)
         + (p.quem === eu ? ' <em>(você)</em>' : "")
@@ -1851,7 +2017,7 @@ function logPresencaIniciar(){
     try{
       fetch(NUVEM_URL + "/rest/v1/" + PRESENCA_TABELA + "?quem=eq." + encodeURIComponent(quem), {
         method:"PATCH", keepalive:true,
-        headers:{ "apikey":NUVEM_KEY, "Authorization":"Bearer " + NUVEM_KEY,
+        headers:{ "apikey":NUVEM_KEY, "Authorization":"Bearer " + (authToken || NUVEM_KEY),
                   "Content-Type":"application/json", "Prefer":"return=minimal" },
         body: JSON.stringify({ visto_em: new Date(Date.now() - 3600000).toISOString() })
       });
@@ -2370,6 +2536,7 @@ function barColor(pct){
 ============================================================ */
 document.querySelectorAll("nav.tabs button").forEach(btn=>{
   btn.addEventListener("click", ()=>{
+    if(btn.classList.contains("so-lider") && !ehLider()) return;
     document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.remove("active"));
     document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
     btn.classList.add("active");
@@ -2379,6 +2546,9 @@ document.querySelectorAll("nav.tabs button").forEach(btn=>{
        quando alguém abre a aba, não a cada troca de tela */
     presencaAtualizar();
     if(btn.dataset.view === "logs") logLer();
+    if(btn.dataset.view === "usuarios") usuariosLer();
+    if(btn.dataset.view === "protheus") ptLer();
+    if(btn.dataset.view === "demandas") ajustesLer();
   });
 });
 
@@ -2788,7 +2958,7 @@ function textoDemandasDia(lista){
 function celulaDemandasDia(dems, data){
   const doDia = dems.filter(x=>x.data===data);
   if(!doDia.length) return "—";
-  const lista = doDia.map(x=>({ demanda:x.demanda, minutos:minutosEntre(x.inicio,x.fim), status:x.status }));
+  const lista = doDia.map(x=>({ demanda:x.demanda, minutos:minutosDemanda(x), status:x.status }));
   const h = lista.reduce((s,x)=>s+x.minutos,0)/60;
   return `${h.toFixed(1)}<div class="cel-sub">${textoDemandasDia(lista)}</div>`;
 }
@@ -3193,44 +3363,68 @@ function atualizarDemandasSelect(){
 }
 document.getElementById("dColaborador").addEventListener("change", atualizarDemandasSelect);
 
-document.getElementById("dStatus").addEventListener("change", ()=>{
-  const wrap = document.getElementById("dMotivoWrap");
-  wrap.style.display = document.getElementById("dStatus").value === "Concluída" ? "none" : "block";
-});
+/* Concluída pede a hora fim real; em andamento pede a previsão de término.
+   "Atrasada" não se escolhe: é o painel que marca, no encerramento do dia. */
+function demandaFormStatus(){
+  const st = document.getElementById("dStatus").value;
+  document.getElementById("dMotivoWrap").style.display = st === "Concluída" ? "none" : "block";
+  document.getElementById("dFimWrap").style.display = st === "Concluída" ? "" : "none";
+  document.getElementById("dPrevistoWrap").style.display = st === "Em andamento" ? "" : "none";
+}
+document.getElementById("dStatus").addEventListener("change", demandaFormStatus);
 
-document.getElementById("btnAddDemanda").addEventListener("click", ()=>{
+document.getElementById("btnAddDemanda").addEventListener("click", async ()=>{
   const colaborador = document.getElementById("dColaborador").value;
   let demanda = document.getElementById("dDemanda").value;
-  const data = document.getElementById("dData").value;
+  let data = document.getElementById("dData").value;
   const inicio = document.getElementById("dInicio").value;
-  const fim = document.getElementById("dFim").value;
   const status = document.getElementById("dStatus").value;
+  const fim = status === "Concluída" ? document.getElementById("dFim").value : "";
+  const previsto = status === "Em andamento" ? document.getElementById("dPrevisto").value : "";
   const motivo = document.getElementById("dMotivo").value.trim();
   const msg = document.getElementById("demandaMsg");
+  const erro = t => { msg.textContent = t; msg.style.color = "var(--bad)"; };
 
   if(demanda === "__outra__"){
-    demanda = prompt("Digite o nome da demanda:");
-    if(!demanda) return;
+    const r = await uiPerguntar({ titulo:"Outra demanda", campos:[{ id:"nome", rotulo:"Nome da demanda", obrigatorio:true, max:120 }], ok:"Usar" });
+    if(!r) return;
+    demanda = r.nome;
+  }
+  if(ehAuxiliar()) data = agoraBrasilia().data;   // o auxiliar registra o dia de hoje
+  if(!colaborador || !demanda || !data || !inicio){ erro("Preencha colaborador, demanda, data e a hora de início."); return; }
+  if(status === "Concluída" && !fim){ erro("Preencha a hora fim."); return; }
+  if(status === "Em andamento" && !previsto){ erro("Informe a previsão de término."); return; }
+  if(hhmmMin(fim || previsto) <= hhmmMin(inicio)){
+    erro(status === "Concluída" ? "O término precisa ser depois do início." : "A previsão precisa ser depois do início."); return;
   }
 
-  if(!colaborador || !demanda || !data || !inicio || !fim){
-    msg.textContent = "Preencha colaborador, demanda, data e os horários.";
-    msg.style.color = "var(--bad)";
-    return;
+  if(ehAuxiliar()){
+    const btn = document.getElementById("btnAddDemanda");
+    btn.disabled = true;
+    msg.textContent = "Registrando…"; msg.style.color = "var(--text-muted)";
+    try{
+      const r = await authSb.rpc("painel_demanda_registrar", { p_demanda:demanda, p_inicio:inicio, p_fim:fim,
+        p_previsto:previsto, p_status:status, p_motivo:motivo });
+      if(r.error) throw r.error;
+    }catch(e){ btn.disabled = false; erro(erroTexto(e)); return; }
+    btn.disabled = false;
+    await nuvemPuxar(true);
+  }else{
+    state.demandasLog.push({
+      id: crypto.randomUUID(), colaborador, demanda, data, inicio, fim, previsto, status, motivo,
+      criadoPor: nuvemQuemSou(), criadoEm: new Date().toISOString()
+    });
+    saveState();
   }
-
-  state.demandasLog.push({
-    id: crypto.randomUUID(), colaborador, demanda, data, inicio, fim, status, motivo
-  });
-  saveState();
 
   msg.textContent = "Demanda registrada.";
   msg.style.color = "var(--good)";
   document.getElementById("dInicio").value = "";
   document.getElementById("dFim").value = "";
+  document.getElementById("dPrevisto").value = "";
   document.getElementById("dMotivo").value = "";
   document.getElementById("dStatus").value = "Concluída";
-  document.getElementById("dMotivoWrap").style.display = "none";
+  demandaFormStatus();
   renderAll();
   setTimeout(()=>{ msg.textContent=""; }, 3000);
 });
@@ -3263,7 +3457,7 @@ function renderDemandas(){
     linhasResumo.push({ nome:n, pessoa:null, dos:entradas.filter(d=>d.colaborador===n) });
   });
   tblResumo.innerHTML = linhasResumo.map(({nome, pessoa, dos})=>{
-    const horas = dos.reduce((s,d)=>s+minutosEntre(d.inicio,d.fim),0)/60;
+    const horas = dos.reduce((s,d)=>s+minutosDemanda(d),0)/60;
     const concluidas = dos.filter(d=>d.status==="Concluída").length;
     const atrasadas = dos.filter(d=>d.status==="Atrasada").length;
     const andamento = dos.filter(d=>d.status==="Em andamento").length;
@@ -3288,7 +3482,7 @@ function renderDemandas(){
     const nome = nomeCadastro(d.colaborador);
     const k = nome+"|"+d.demanda;
     if(!chaves[k]) chaves[k] = { colaborador:nome, demanda:d.demanda, minutos:0, registros:0 };
-    chaves[k].minutos += minutosEntre(d.inicio,d.fim);
+    chaves[k].minutos += minutosDemanda(d);
     chaves[k].registros += 1;
   });
   const linhasTempo = Object.values(chaves).sort((a,b)=> b.minutos-a.minutos);
@@ -3302,19 +3496,18 @@ function renderDemandas(){
 
   /* atrasos */
   const tblAtrasos = document.getElementById("tblAtrasos");
-  const atrasos = entradas.filter(d=>d.status==="Atrasada").slice().sort((a,b)=>a.data.localeCompare(b.data));
+  const atrasos = entradas.filter(d=>d.status==="Atrasada" || d.atrasadaEm).slice().sort((a,b)=>a.data.localeCompare(b.data));
   if(atrasos.length===0){
-    tblAtrasos.innerHTML = `<tr><td colspan="5"><div class="empty"><div class="display">Nenhum atraso registrado no mês</div></div></td></tr>`;
+    tblAtrasos.innerHTML = `<tr><td colspan="6"><div class="empty"><div class="display">Nenhum atraso registrado no mês</div></div></td></tr>`;
   } else {
-    tblAtrasos.innerHTML = atrasos.map(d=>{
-      return `<tr>
+    tblAtrasos.innerHTML = atrasos.map(d=>`<tr>
         <td class="nw">${formatarDataBr(d.data)}</td>
         <td class="cel-nome">${esc(nomeCadastro(d.colaborador))}</td>
-        <td class="cel-texto">${esc(d.demanda)}</td>
+        <td class="cel-texto">${esc(d.demanda)}<div class="cel-sub">início ${esc(d.inicio||"—")}${previstoDe(d) ? " · previsão " + esc(previstoDe(d)) : ""}</div></td>
         <td>${esc(d.motivo||"—")}</td>
-        <td><button class="del-btn" onclick="removerDemanda(${jsArg(d.id)})">Excluir</button></td>
-      </tr>`;
-    }).join("");
+        <td>${situacaoAtraso(d)}</td>
+        <td>${acoesAtraso(d)}</td>
+      </tr>`).join("");
   }
 
   renderHorasDia(entradas);
@@ -3345,7 +3538,7 @@ function calcularHorasPorDiaPessoa(entradasDemandas, nomes){
   entradasDemandas.forEach(d=>{
     const nome = nomes.find(n=>mesmaPessoa(n, d.colaborador));
     if(!nome) return;
-    const minutos = minutosEntre(d.inicio,d.fim);
+    const minutos = minutosDemanda(d);
     const ln = linha(d.data, nome);
     ln.minDemandas += minutos;
     ln.demandas.push({ demanda:d.demanda, minutos, status:d.status });
@@ -3505,6 +3698,10 @@ function renderComparativoHoras(){
 function removerDemanda(id){
   const alvo = state.demandasLog.find(d=>d.id===id);
   if(!alvo) return;
+  if(alvo.status === "Atrasada" || alvo.atrasadaEm){
+    uiAvisar("Atraso não se apaga", "O registro de atraso fica no histórico. Para corrigir, use \u201cRegularizar\u201d, com justificativa.");
+    return;
+  }
   if(!confirm(`Excluir a demanda "${alvo.demanda}" de ${nomeCadastro(alvo.colaborador)} em ${formatarDataBr(alvo.data)}?`)) return;
   state.demandasLog = state.demandasLog.filter(d=>d.id!==id);
   if(demandaEditando === id) demandaEditando = null;
@@ -3540,17 +3737,17 @@ function renderTodasDemandas(entradas){
     tbl.innerHTML = `<tr><td colspan="7"><div class="empty"><div class="display">Nenhuma demanda registrada no mês</div>Use o formulário acima para registrar.</div></td></tr>`;
     return;
   }
-  const totalMin = lista.reduce((s,d)=>s+minutosEntre(d.inicio,d.fim),0);
+  const totalMin = lista.reduce((s,d)=>s+minutosDemanda(d),0);
   tbl.innerHTML = lista.map(d=>{
     if(d.id === demandaEditando) return linhaEdicaoDemanda(d);
     return `<tr>
       <td class="nw">${formatarDataBr(d.data)}</td>
       <td class="cel-nome">${esc(nomeCadastro(d.colaborador))}</td>
       <td class="cel-texto">${esc(d.demanda)}${d.motivo ? `<div class="cel-sub">${esc(d.motivo)}</div>` : ""}</td>
-      <td class="num">${esc(d.inicio||"—")} – ${esc(d.fim||"…")}</td>
-      <td class="num">${(minutosEntre(d.inicio,d.fim)/60).toFixed(1)}</td>
+      <td class="num">${esc(d.inicio||"—")} – ${esc(d.fim||"…")}${!d.fim && previstoDe(d) ? `<div class="cel-sub">prev. ${esc(previstoDe(d))}</div>` : ""}</td>
+      <td class="num">${(minutosDemanda(d)/60).toFixed(1)}</td>
       <td>${badgeStatusDemanda(d.status)}</td>
-      <td><div class="acoes"><button class="del-btn" onclick="editarDemanda(${jsArg(d.id)})">Editar</button><button class="del-btn" onclick="removerDemanda(${jsArg(d.id)})">Excluir</button></div></td>
+      <td>${acoesDemanda(d)}</td>
     </tr>`;
   }).join("") + `<tr><td colspan="4" style="color:var(--text-muted);">${lista.length} registro(s)</td><td class="num" style="font-weight:600;">${(totalMin/60).toFixed(1)}</td><td colspan="2"></td></tr>`;
 }
@@ -3582,8 +3779,8 @@ function cancelarEdicaoDemanda(){
   renderDemandas();
 }
 
-function salvarDemanda(id){
-  const d = state.demandasLog.find(x=>x.id===id);
+async function salvarDemanda(id){
+  let d = state.demandasLog.find(x=>x.id===id);
   if(!d){ demandaEditando = null; renderDemandas(); return; }
   const v = k => document.getElementById(k).value;
   const novo = { data:v("edData"), demanda:v("edDemanda").trim(), inicio:v("edInicio"), fim:v("edFim"),
@@ -3596,14 +3793,28 @@ function salvarDemanda(id){
      nome com que o registro foi feito */
   const colaborador = colab === nomeCadastro(d.colaborador) ? d.colaborador : colab;
   const depois = Object.assign({ colaborador }, novo);
+  if(JSON.stringify(antes) === JSON.stringify(depois)){ demandaEditando = null; renderDemandas(); return; }
+  /* finalizada (ou que já foi atrasada) é travada: mexer pede justificativa,
+     e o antes e o depois ficam guardados na própria demanda */
+  let justificativa = "";
+  if(d.status === "Concluída" || d.status === "Atrasada" || d.atrasadaEm){
+    const r = await uiPerguntar({ titulo:"Editar demanda finalizada",
+      texto:"Essa demanda já foi finalizada. Explique o motivo da correção: fica registrado com o antes e o depois.",
+      campos:[{ id:"just", rotulo:"Justificativa", tipo:"textarea", obrigatorio:true, minimo:5, max:500 }], ok:"Salvar correção" });
+    if(!r) return;
+    justificativa = r.just;
+    d = state.demandasLog.find(x=>x.id===id);   // a nuvem pode ter trocado o estado enquanto a janela estava aberta
+    if(!d){ demandaEditando = null; renderDemandas(); return; }
+    d.ajustes = (Array.isArray(d.ajustes) ? d.ajustes : []).concat([{ tipo:"edicao", em:new Date().toISOString(),
+      por:nuvemQuemSou(), justificativa, antes, depois }]);
+  }
   demandaEditando = null;
-  if(JSON.stringify(antes) === JSON.stringify(depois)){ renderDemandas(); return; }
   Object.assign(d, depois);
   saveState();
   logRegistrar("demanda",
     "Editou " + d.demanda + " · " + nomeCadastro(d.colaborador) + " · " + formatarDataBr(d.data)
       + " (" + (d.inicio||"") + "–" + (d.fim||"") + ", " + d.status + ")",
-    { id:id, antes:antes, depois:depois });
+    { id:id, antes:antes, depois:depois, justificativa: justificativa || undefined });
   renderAll();
 }
 document.getElementById("filtroColabDemandas").addEventListener("change", renderDemandas);
@@ -3612,33 +3823,52 @@ function renderEmAndamento(entradas){
   const tbl = document.getElementById("tblEmAndamento");
   const emAndamento = entradas.filter(d=>d.status==="Em andamento").slice().sort((a,b)=>a.data.localeCompare(b.data));
   if(emAndamento.length===0){
-    tbl.innerHTML = `<tr><td colspan="6"><div class="empty"><div class="display">Nenhuma demanda em andamento</div>Tudo que foi registrado como "Em andamento" aparece aqui até você concluir.</div></td></tr>`;
+    tbl.innerHTML = `<tr><td colspan="7"><div class="empty"><div class="display">Nenhuma demanda em andamento</div>Tudo que foi registrado como "Em andamento" aparece aqui até você concluir.</div></td></tr>`;
     return;
   }
   tbl.innerHTML = emAndamento.map(d=>{
+    /* o auxiliar conclui só as próprias; a líder, qualquer uma */
+    const pode = !ehAuxiliar() || mesmaPessoa(d.colaborador, authPerfil.nome);
     return `<tr>
       <td class="nw">${formatarDataBr(d.data)}</td>
       <td>${esc(nomeCadastro(d.colaborador))}</td>
-      <td>${d.demanda}</td>
-      <td class="num">${d.inicio||"—"}</td>
-      <td><input type="time" id="horaFim_${d.id}" value="${d.fim||""}" style="background:var(--surface);border:1px solid var(--border);color:var(--text);padding:6px 8px;border-radius:6px;"></td>
-      <td><button class="btn btn-sm" onclick="concluirDemanda('${d.id}')">Concluir</button></td>
+      <td>${esc(d.demanda)}</td>
+      <td class="num">${esc(d.inicio||"—")}</td>
+      <td class="num">${esc(previstoDe(d)||"—")}</td>
+      <td>${pode ? `<input type="time" id="horaFim_${esc(d.id)}" value="" style="background:var(--surface);border:1px solid var(--border);color:var(--text);padding:6px 8px;border-radius:6px;">` : `<span class="cel-sub">—</span>`}</td>
+      <td>${pode ? `<button class="btn btn-sm" onclick="concluirDemanda(${jsArg(d.id)})">Concluir</button>` : ""}</td>
     </tr>`;
   }).join("");
 }
 
-function concluirDemanda(id){
+async function concluirDemanda(id){
   const inputFim = document.getElementById("horaFim_"+id);
   const fim = inputFim ? inputFim.value : "";
-  if(!fim){
-    alert("Preencha a hora fim antes de concluir.");
-    return;
-  }
+  if(!fim){ uiAvisar("Falta a hora fim", "Preencha a hora em que a demanda terminou antes de concluir."); return; }
   const demanda = state.demandasLog.find(d=>d.id===id);
   if(!demanda) return;
+  if(demanda.inicio && hhmmMin(fim) <= hhmmMin(demanda.inicio)){
+    uiAvisar("Horário inválido", "O término precisa ser depois do início (" + demanda.inicio + ")."); return;
+  }
+  if(ehAuxiliar()){
+    try{
+      const r = await authSb.rpc("painel_demanda_concluir", { p_id:id, p_fim:fim });
+      if(r.error) throw r.error;
+    }catch(e){ uiAvisar("Não deu para concluir", erroTexto(e)); return; }
+    await nuvemPuxar(true);
+    uiToast("Demanda concluída", demanda.demanda + " · término " + fim, 4000);
+    return;
+  }
+  const antes = { status:demanda.status, fim:demanda.fim||"", previsto:demanda.previsto||"" };
+  if(!demanda.previsto && demanda.fim) demanda.previsto = demanda.fim;   // registro antigo: o "fim" era a previsão
   demanda.fim = fim;
   demanda.status = "Concluída";
+  demanda.concluidoEm = new Date().toISOString();
+  demanda.concluidoPor = nuvemQuemSou();
   saveState();
+  logRegistrar("demanda", "Concluiu " + demanda.demanda + " · " + nomeCadastro(demanda.colaborador) + " · "
+    + formatarDataBr(demanda.data) + " (" + (demanda.inicio||"") + "–" + fim + ")",
+    { id:id, antes:antes, depois:{ status:"Concluída", fim:fim } });
   renderAll();
 }
 
@@ -4583,7 +4813,7 @@ function renderResumoIndividual(entradas){
     const pontos = dias.reduce((s,d)=>s+d.pontos,0);
     const horasProd = dias.reduce((s,d)=>s+d.minutos,0)/60;
     const dems = demandasMes.filter(d=>mesmaPessoa(nome, d.colaborador));
-    const horasDem = dems.reduce((s,d)=>s+minutosEntre(d.inicio,d.fim),0)/60;
+    const horasDem = dems.reduce((s,d)=>s+minutosDemanda(d),0)/60;
     const temMeta = pessoasMeta.some(n=>n.toLowerCase()===nome.toLowerCase());
     let meta = null;
     if(temMeta && metaH > 0){
@@ -4601,7 +4831,7 @@ function renderResumoIndividual(entradas){
     let s = `<strong class="nw">${formatarDataCurta(d.data)}</strong><div class="cel-sub nw">${d.pecas.toLocaleString("pt-BR")} ${d.pecas === 1 ? "peça" : "peças"} · ${d.pontos > 0 ? d.pontos.toFixed(1) + " pts" : (d.minutos/60).toFixed(1) + " h equiv."}</div>`;
     if(comDemandas){
       const doDia = dems.filter(x=>x.data===d.data);
-      if(doDia.length) s += `<div class="cel-sub" style="min-width:150px;">demandas: ${textoDemandasDia(doDia.map(x=>({ demanda:x.demanda, minutos:minutosEntre(x.inicio,x.fim), status:x.status })))}</div>`;
+      if(doDia.length) s += `<div class="cel-sub" style="min-width:150px;">demandas: ${textoDemandasDia(doDia.map(x=>({ demanda:x.demanda, minutos:minutosDemanda(x), status:x.status })))}</div>`;
     }
     return s;
   };
@@ -4775,6 +5005,7 @@ function renderConfig(){
   document.getElementById("metaBaseUnidades").value = state.metasProducao.baseUnidades;
   document.getElementById("metaHorasMinDia").value = state.metasProducao.metaHorasMinDia;
   document.getElementById("horasMaxDiaInput").value = state.metasProducao.horasMaxDia;
+  document.getElementById("horaEncerramentoInput").value = state.metasProducao.horaEncerramento || "18:18";
   document.getElementById("mesEditandoLabel").textContent = nomeMesSelecionado();
   document.getElementById("mesEditandoLabel2").textContent = nomeMesSelecionado();
   const cfgMesConfig = configMesSelecionado();
@@ -4834,11 +5065,13 @@ document.getElementById("btnSaveMetasProducao").addEventListener("click", ()=>{
   state.metasProducao.baseUnidades = Number(document.getElementById("metaBaseUnidades").value)||0;
   state.metasProducao.metaHorasMinDia = Number(document.getElementById("metaHorasMinDia").value)||0;
   state.metasProducao.horasMaxDia = Number(document.getElementById("horasMaxDiaInput").value)||8.8;
+  const encerramento = document.getElementById("horaEncerramentoInput").value;
+  if(/^\d{2}:\d{2}$/.test(encerramento)) state.metasProducao.horaEncerramento = encerramento;
   saveState();
   logRegistrar("metas",
     "Base " + state.metasProducao.baseUnidades + " un., mínimo "
       + state.metasProducao.metaHorasMinDia + " h/dia, máximo "
-      + state.metasProducao.horasMaxDia + " h/dia",
+      + state.metasProducao.horasMaxDia + " h/dia, encerramento " + (state.metasProducao.horaEncerramento || "18:18"),
     state.metasProducao);
   renderAll();
 });
@@ -4974,6 +5207,1270 @@ document.getElementById("fileImport").addEventListener("change", (e)=>{
 });
 
 /* ============================================================
+   LOGIN, PERFIS E AVISOS
+   Cada pessoa entra com o próprio e-mail. A líder grava o estado
+   inteiro; o auxiliar só registra e conclui as próprias demandas,
+   pelas funções do banco (db/10), que também gravam o log.
+============================================================ */
+var authSb = null, authPerfil = null, authToken = null, authRecuperando = false, authPerfilPendente = null;
+var authEntrou = false, authUltimoEmail = "";
+var AUTH_ORIGEM_URL = location.origin + location.pathname;
+
+function ehLider(){ return !!(authPerfil && authPerfil.papel === "lider"); }
+function ehAuxiliar(){ return !!(authPerfil && authPerfil.papel !== "lider"); }
+
+/* "agora" sempre no horário de Brasília, seja qual for o relógio do PC */
+function agoraBrasilia(){
+  const f = new Intl.DateTimeFormat("en-CA", { timeZone:"America/Sao_Paulo", year:"numeric", month:"2-digit",
+    day:"2-digit", hour:"2-digit", minute:"2-digit", hourCycle:"h23" });
+  const p = {};
+  f.formatToParts(new Date()).forEach(x=>{ p[x.type] = x.value; });
+  const hora = (p.hour === "24" ? "00" : p.hour) + ":" + p.minute;
+  return { data: p.year + "-" + p.month + "-" + p.day, hora, min: hhmmMin(hora) };
+}
+function hhmmMin(h){
+  const m = /^(\d{1,2}):(\d{2})$/.exec(String(h == null ? "" : h).trim());
+  if(!m) return -1;
+  const hh = +m[1], mm = +m[2];
+  if(hh > 23 || mm > 59) return -1;
+  return hh*60 + mm;
+}
+/* Hora em andamento ou atrasada não conta: só a concluída soma. */
+function minutosDemanda(d){ return d && d.status === "Concluída" ? minutosEntre(d.inicio, d.fim) : 0; }
+/* término previsto, separado do real (registros antigos guardavam a previsão em "fim") */
+function previstoDe(d){
+  if(!d) return "";
+  return d.previsto || (d.status === "Em andamento" ? (d.fim || "") : "");
+}
+function fmtHM(min){
+  min = Math.max(0, Math.round(min || 0));
+  const h = Math.floor(min/60), m = min % 60;
+  return m ? h + "h" + String(m).padStart(2, "0") : h + "h";
+}
+function fmtDataHora(iso){
+  if(!iso) return "—";
+  const d = new Date(iso);
+  if(isNaN(d)) return "—";
+  return d.toLocaleString("pt-BR", { timeZone:"America/Sao_Paulo", day:"2-digit", month:"2-digit",
+    hour:"2-digit", minute:"2-digit" });
+}
+function erroTexto(e){
+  const m = String((e && (e.message || e.error_description || e.msg)) || e || "");
+  const c = e && e.code;
+  if(c === "42501" || /JWT|permission denied|not authenticated|Auth session missing/i.test(m))
+    return "Sua sessão expirou. Saia e entre de novo.";
+  if(/Failed to fetch|NetworkError|Load failed|network/i.test(m))
+    return "Sem conexão com o servidor. Confira a internet e tente de novo.";
+  if((e && e.status === 429) || /rate limit|too many/i.test(m))
+    return "Muitas tentativas seguidas. Espere um minuto e tente de novo.";
+  return m || "Erro desconhecido.";
+}
+function abaAbrir(v){
+  const b = document.querySelector('nav.tabs button[data-view="' + v + '"]');
+  if(b) b.click();
+}
+
+/* ------------------------------------------------------------
+   Janelas do próprio painel (no lugar de alert/confirm/prompt)
+------------------------------------------------------------ */
+function uiFecharModais(){
+  document.querySelectorAll(".ui-modal-fundo").forEach(f=>{ if(f._fechar) f._fechar(); else f.remove(); });
+}
+function uiPerguntar(o){
+  o = o || {};
+  return new Promise(resolve=>{
+    const campos = o.campos || [];
+    const fundo = document.createElement("div");
+    fundo.className = "ui-modal-fundo";
+    const htmlCampos = campos.map(c=>{
+      const id = "uiC_" + c.id;
+      const v = c.valor == null ? "" : String(c.valor);
+      const max = c.max ? ` maxlength="${c.max}"` : "";
+      const rot = c.rotulo ? `<label for="${id}">${esc(c.rotulo)}${c.obrigatorio ? " *" : ""}</label>` : "";
+      let inp;
+      if(c.tipo === "textarea") inp = `<textarea id="${id}" rows="3"${max}>${esc(v)}</textarea>`;
+      else if(c.tipo === "select") inp = `<select id="${id}">${(c.opcoes || []).map(op=>
+        `<option value="${esc(op.v)}"${String(op.v) === v ? " selected" : ""}>${esc(op.t)}</option>`).join("")}</select>`;
+      else inp = `<input id="${id}" type="${esc(c.tipo || "text")}" value="${esc(v)}"${max}${c.tipo === "password" ? ' autocomplete="new-password"' : ""}>`;
+      const aj = c.ajuda ? `<div class="cel-sub" style="margin-top:4px;">${esc(c.ajuda)}</div>` : "";
+      return `<div class="field">${rot}${inp}${aj}</div>`;
+    }).join("");
+    fundo.innerHTML = `<div class="ui-modal" role="dialog" aria-modal="true">
+      ${o.titulo ? `<h3>${esc(o.titulo)}</h3>` : ""}
+      ${o.texto ? `<p class="ui-modal-texto">${esc(o.texto)}</p>` : ""}
+      ${o.html || ""}
+      ${htmlCampos}
+      <div class="ui-modal-erro"></div>
+      <div class="ui-modal-botoes">
+        ${o.semCancelar ? "" : `<button type="button" class="btn secondary" data-r="nao">${esc(o.cancelar || "Cancelar")}</button>`}
+        <button type="button" class="btn" data-r="sim">${esc(o.ok || "OK")}</button>
+      </div>
+    </div>`;
+    const erroEl = fundo.querySelector(".ui-modal-erro");
+    const btnSim = fundo.querySelector('[data-r="sim"]');
+    let acabou = false, ocupado = false;
+    function fim(r){
+      if(acabou) return;
+      acabou = true;
+      document.removeEventListener("keydown", tecla, true);
+      fundo.remove();
+      resolve(r);
+    }
+    fundo._fechar = ()=> fim(null);
+    function valores(){
+      const v = {};
+      campos.forEach(c=>{ const el = fundo.querySelector("#uiC_" + c.id); v[c.id] = el ? el.value : ""; });
+      return v;
+    }
+    async function confirmar(){
+      if(ocupado) return;
+      const v = valores();
+      for(const c of campos){
+        const t = String(v[c.id] || "").trim();
+        if(c.obrigatorio && !t){ erroEl.textContent = "Preencha “" + (c.rotulo || c.id) + "”."; return; }
+        if(c.minimo && t && t.length < c.minimo){
+          erroEl.textContent = "“" + (c.rotulo || c.id) + "” precisa de pelo menos " + c.minimo + " letras."; return;
+        }
+      }
+      if(o.validar){
+        const e = o.validar(v);
+        if(e){ erroEl.textContent = e; return; }
+      }
+      if(o.acao){
+        ocupado = true; btnSim.disabled = true; erroEl.textContent = "";
+        const rotulo = btnSim.textContent; btnSim.textContent = "Aguarde…";
+        let e = null;
+        try{ e = await o.acao(v); }catch(x){ e = erroTexto(x); }
+        ocupado = false; btnSim.disabled = false; btnSim.textContent = rotulo;
+        if(e){ erroEl.textContent = typeof e === "string" ? e : erroTexto(e); return; }
+      }
+      fim(v);
+    }
+    function tecla(e){
+      if(e.key === "Escape" && !o.semCancelar){ e.preventDefault(); fim(null); }
+      else if(e.key === "Enter" && e.target && e.target.tagName !== "TEXTAREA" && fundo.contains(e.target)){
+        e.preventDefault(); confirmar();
+      }
+    }
+    fundo.addEventListener("click", e=>{
+      if(e.target === fundo && !o.semCancelar) fim(null);
+      const b = e.target.closest && e.target.closest("[data-r]");
+      if(!b) return;
+      if(b.dataset.r === "nao") fim(null); else confirmar();
+    });
+    document.addEventListener("keydown", tecla, true);
+    document.body.appendChild(fundo);
+    const primeiro = fundo.querySelector("input,textarea,select") || btnSim;
+    setTimeout(()=>{ try{ primeiro.focus(); }catch(e){} }, 30);
+  });
+}
+function uiAvisar(titulo, texto, html){
+  return uiPerguntar({ titulo, texto, html, ok:"Entendi", semCancelar:true });
+}
+function uiToast(titulo, texto, ms, botoes){
+  if(ms === undefined) ms = 8000;
+  const pilha = document.getElementById("uiToasts");
+  if(!pilha) return;
+  const t = document.createElement("div");
+  t.className = "ui-toast";
+  t.setAttribute("role", "status");
+  t.innerHTML = `<strong>${esc(titulo)}</strong>${texto ? `<div>${esc(texto)}</div>` : ""}<div class="ui-toast-botoes"></div>`;
+  const caixa = t.querySelector(".ui-toast-botoes");
+  const fechar = ()=> t.remove();
+  (botoes || []).forEach(b=>{
+    const el = document.createElement("button");
+    el.type = "button"; el.className = "btn-acao"; el.textContent = b.t;
+    el.onclick = ()=>{ fechar(); if(b.f) b.f(); };
+    caixa.appendChild(el);
+  });
+  const x = document.createElement("button");
+  x.type = "button"; x.className = "btn-acao"; x.textContent = "Fechar"; x.onclick = fechar;
+  caixa.appendChild(x);
+  pilha.appendChild(t);
+  while(pilha.children.length > 3) pilha.firstElementChild.remove();
+  if(ms > 0) setTimeout(fechar, ms);
+}
+
+/* ------------------------------------------------------------
+   Entrada
+------------------------------------------------------------ */
+function authIniciar(){
+  authRecuperando = /type=recovery/.test(location.hash);
+  if(!window.supabase || !window.supabase.createClient){
+    authTela("erro", "A biblioteca de login não carregou. Recarregue a página.");
+    return;
+  }
+  authSb = window.supabase.createClient(NUVEM_URL, NUVEM_KEY, { auth:{ persistSession:true,
+    storageKey:"painel-producao-auth", autoRefreshToken:true, detectSessionInUrl:true } });
+  /* nada de chamar o supabase aqui dentro: trava o cliente. Só agenda. */
+  authSb.auth.onAuthStateChange((ev, sessao)=>{
+    authToken = sessao ? sessao.access_token : null;
+    if(ev === "PASSWORD_RECOVERY"){ authRecuperando = true; setTimeout(()=> authTela("trocar", null, true), 0); }
+    if(ev === "SIGNED_OUT" && authEntrou) setTimeout(()=> location.reload(), 0);
+  });
+  authSb.auth.getSession().then(r=>{
+    const s = r && r.data && r.data.session;
+    if(!s){ authTela("login"); return; }
+    authToken = s.access_token;
+    if(authRecuperando){ authTela("trocar", null, true); return; }
+    authCarregarPerfil();
+  }).catch(e=> authTela("erro", erroTexto(e)));
+}
+
+async function authCarregarPerfil(){
+  authTela("carregando");
+  try{
+    const r = await authSb.auth.getSession();
+    const s = r && r.data && r.data.session;
+    if(!s){ authTela("login"); return; }
+    authToken = s.access_token;
+    const { data, error } = await authSb.from("painel_usuario")
+      .select("user_id,email,nome,papel,ativo,trocar_senha").eq("user_id", s.user.id).maybeSingle();
+    if(error) throw error;
+    if(!data || !data.ativo){ authTela("semacesso"); return; }
+    if(data.trocar_senha){ authPerfilPendente = data; authTela("trocar"); return; }
+    authEntrar(data);
+  }catch(e){ authTela("erro", erroTexto(e)); }
+}
+
+function authEntrar(p){
+  authPerfil = p; authPerfilPendente = null;
+  document.body.classList.add("logado");
+  document.body.classList.toggle("papel-lider", p.papel === "lider");
+  document.body.classList.toggle("papel-auxiliar", p.papel !== "lider");
+  document.getElementById("authOverlay").style.display = "none";
+  try{ localStorage.setItem(IDENTIDADE_KEY, p.nome); }catch(e){}
+  const chip = document.getElementById("authChip");
+  chip.textContent = primeiroNome(p.nome) + " · " + (p.papel === "lider" ? "Líder" : "Auxiliar");
+  chip.title = p.nome + " (" + p.email + ")";
+  if(authEntrou){ renderAll(); return; }
+  authEntrou = true;
+  const ativa = document.querySelector("nav.tabs button.active");
+  if(ativa && ativa.classList.contains("so-lider") && !ehLider()) abaAbrir("dashboard");
+  try{ renderAll(); }catch(e){ console.error("[render]", e); }
+  Promise.resolve().then(()=> nuvemIniciar()).catch(e=> console.warn("[nuvem]", e)).then(extrasPosCarga);
+  sinoIniciar();
+  setInterval(extrasTique, 30000);
+}
+
+function authTela(modo, msg, recuperacao){
+  const ov = document.getElementById("authOverlay");
+  const c = document.getElementById("authCorpo");
+  ov.style.display = "";
+  document.body.classList.remove("logado");
+  const m = msg ? (typeof msg === "string" ? { t:msg } : msg) : null;
+  const msgHtml = m ? `<div class="auth-msg${m.ok ? " ok" : ""}">${esc(m.t)}</div>` : "";
+  const topo = `<div class="auth-topo"><div><strong>Painel de Produção</strong><span>${
+    modo === "trocar" ? "Crie sua senha" : modo === "recuperar" ? "Recuperar a senha" : "Entre com o seu e-mail"}</span></div></div>`;
+  if(modo === "carregando"){
+    c.innerHTML = topo + `<p style="color:var(--text-muted);">Carregando…</p>`;
+  } else if(modo === "login"){
+    c.innerHTML = topo + `<form id="authForm" autocomplete="on">
+        <div class="field"><label for="authEmail">E-mail</label><input id="authEmail" type="email" autocomplete="username" value="${esc(authUltimoEmail)}" required></div>
+        <div class="field"><label for="authSenha">Senha</label><input id="authSenha" type="password" autocomplete="current-password" required></div>
+        <button class="btn" type="submit" id="authBtn">Entrar</button>
+      </form>
+      <button class="auth-link" type="button" id="authEsqueci">Esqueci minha senha</button>${msgHtml}`;
+    const f = document.getElementById("authForm");
+    f.addEventListener("submit", async e=>{
+      e.preventDefault();
+      const email = document.getElementById("authEmail").value.trim().toLowerCase();
+      const senha = document.getElementById("authSenha").value;
+      authUltimoEmail = email;
+      const b = document.getElementById("authBtn");
+      b.disabled = true; b.textContent = "Entrando…";
+      try{
+        const { error } = await authSb.auth.signInWithPassword({ email, password:senha });
+        if(error){
+          authTela("login", /invalid login credentials|invalid_credentials/i.test(error.message)
+            ? "E-mail ou senha incorretos." : erroTexto(error));
+          return;
+        }
+        authCarregarPerfil();
+      }catch(x){ authTela("login", erroTexto(x)); }
+    });
+    document.getElementById("authEsqueci").onclick = ()=>{
+      authUltimoEmail = document.getElementById("authEmail").value.trim().toLowerCase();
+      authTela("recuperar");
+    };
+    setTimeout(()=>{ const el = document.getElementById(authUltimoEmail ? "authSenha" : "authEmail"); if(el) el.focus(); }, 30);
+  } else if(modo === "recuperar"){
+    c.innerHTML = topo + `<p>Informe o seu e-mail. Chega um link para criar uma senha nova.</p>
+      <form id="authForm"><div class="field"><label for="authEmail">E-mail</label><input id="authEmail" type="email" autocomplete="username" value="${esc(authUltimoEmail)}" required></div>
+      <button class="btn" type="submit" id="authBtn">Enviar o link</button></form>
+      <button class="auth-link" type="button" id="authVoltar">Voltar para a entrada</button>${msgHtml}`;
+    document.getElementById("authForm").addEventListener("submit", async e=>{
+      e.preventDefault();
+      const email = document.getElementById("authEmail").value.trim().toLowerCase();
+      authUltimoEmail = email;
+      const b = document.getElementById("authBtn");
+      b.disabled = true; b.textContent = "Enviando…";
+      try{
+        const { error } = await authSb.auth.resetPasswordForEmail(email, { redirectTo: AUTH_ORIGEM_URL });
+        if(error && (error.status === 429 || /rate limit|seconds/i.test(error.message))){
+          authTela("recuperar", "Muitas tentativas seguidas. Espere um minuto e tente de novo."); return;
+        }
+      }catch(x){ authTela("recuperar", erroTexto(x)); return; }
+      /* resposta igual para e-mail com e sem acesso: não entrega quem tem conta */
+      authTela("login", { ok:true, t:"Se o e-mail tiver acesso ao painel, chega um link em alguns minutos. Confira também a caixa de spam." });
+    });
+    document.getElementById("authVoltar").onclick = ()=> authTela("login");
+  } else if(modo === "trocar"){
+    const rec = !!(recuperacao || authRecuperando);
+    c.innerHTML = topo + `<p>${rec ? "Escolha a senha nova." : "Primeiro acesso: troque a senha provisória por uma só sua."} Pelo menos 8 caracteres.</p>
+      <form id="authForm">
+        <div class="field"><label for="authNova">Senha nova</label><input id="authNova" type="password" autocomplete="new-password" required></div>
+        <div class="field"><label for="authConf">Repita a senha</label><input id="authConf" type="password" autocomplete="new-password" required></div>
+        <button class="btn" type="submit" id="authBtn">Salvar a senha</button>
+      </form>
+      <button class="auth-link" type="button" id="authSairT">Sair</button>${msgHtml}`;
+    document.getElementById("authForm").addEventListener("submit", async e=>{
+      e.preventDefault();
+      const nova = document.getElementById("authNova").value, conf = document.getElementById("authConf").value;
+      if(nova.length < 8){ authTela("trocar", "A senha precisa de pelo menos 8 caracteres.", rec); return; }
+      if(nova !== conf){ authTela("trocar", "As duas senhas não são iguais.", rec); return; }
+      const b = document.getElementById("authBtn");
+      b.disabled = true; b.textContent = "Salvando…";
+      try{
+        if(rec){
+          const { error } = await authSb.auth.updateUser({ password:nova });
+          if(error){ authTela("trocar", erroTexto(error), rec); return; }
+          /* tira a marca de "trocar no primeiro acesso", se houver; sem acesso ao painel, só ignora */
+          try{ await authSb.rpc("painel_trocar_senha", { p_nova:nova }); }catch(x){}
+          authRecuperando = false;
+          try{ history.replaceState(null, "", AUTH_ORIGEM_URL + location.search); }catch(x){}
+        } else {
+          const { error } = await authSb.rpc("painel_trocar_senha", { p_nova:nova });
+          if(error){ authTela("trocar", erroTexto(error), rec); return; }
+        }
+        authCarregarPerfil();
+      }catch(x){ authTela("trocar", erroTexto(x), rec); }
+    });
+    document.getElementById("authSairT").onclick = authSairJa;
+  } else if(modo === "semacesso"){
+    c.innerHTML = topo + `<p>O login funcionou, mas este e-mail não tem acesso ao Painel de Produção (ou o acesso foi desativado).</p>
+      <p>Peça à líder para liberar.</p><button class="btn" type="button" id="authSairS">Sair</button>${msgHtml}`;
+    document.getElementById("authSairS").onclick = authSairJa;
+  } else {
+    c.innerHTML = topo + `<p>Não consegui falar com o servidor.</p>${msgHtml || `<div class="auth-msg">${esc("Erro desconhecido.")}</div>`}
+      <button class="btn" type="button" id="authDeNovo" style="margin-top:14px;">Tentar de novo</button>`;
+    document.getElementById("authDeNovo").onclick = ()=> location.reload();
+  }
+}
+
+async function authSairJa(){
+  try{
+    if(nuvemSb && authPerfil){
+      /* some da presença na hora, sem esperar os 2 minutos */
+      await nuvemSb.from(PRESENCA_TABELA).update({ visto_em:new Date(Date.now() - 3600e3).toISOString() })
+        .eq("quem", authPerfil.nome);
+    }
+  }catch(e){}
+  try{ localStorage.removeItem(IDENTIDADE_KEY); }catch(e){}
+  authEntrou = false;
+  try{ if(authSb) await authSb.auth.signOut({ scope:"local" }); }catch(e){}
+  location.reload();
+}
+document.getElementById("btnSair").addEventListener("click", authSairJa);
+
+document.getElementById("btnTrocarSenha").addEventListener("click", ()=>{
+  if(!authSb || !authPerfil) return;
+  uiPerguntar({
+    titulo:"Trocar minha senha",
+    texto:"Vale para o próximo acesso. Se você usa o mesmo e-mail no painel de abastecimento, a senha de lá muda junto.",
+    campos:[
+      { id:"nova", tipo:"password", rotulo:"Senha nova", obrigatorio:true, minimo:8 },
+      { id:"conf", tipo:"password", rotulo:"Repita a senha", obrigatorio:true }
+    ],
+    ok:"Trocar",
+    validar: v=> v.nova !== v.conf ? "As duas senhas não são iguais." : "",
+    acao: async v=>{
+      const { error } = await authSb.rpc("painel_trocar_senha", { p_nova:v.nova });
+      if(error) return erroTexto(error);
+    }
+  }).then(v=>{ if(v) uiToast("Senha trocada", "Use a senha nova no próximo acesso.", 6000); });
+});
+
+/* ------------------------------------------------------------
+   Rotina de 30 em 30 segundos (só depois de entrar)
+------------------------------------------------------------ */
+var extrasN = 0, extrasProntos = false;
+function extrasPosCarga(){
+  extrasProntos = true;
+  renderExtrasPainel();
+  ajustesLer();
+  avisoPrevisto();
+  if(ehLider()) resumoDiarioVerificar();
+}
+function extrasTique(){
+  if(!authPerfil) return;
+  extrasN++;
+  if(extrasN % 2 === 0) sinoLer();
+  avisoPrevisto();
+  if(extrasProntos && ehLider()) resumoDiarioVerificar();
+  const ativa = document.querySelector("nav.tabs button.active");
+  const v = ativa && ativa.dataset.view;
+  if(v === "protheus" && Date.now() - ptLidoEm > 5*60e3) ptLer();
+  if(v === "demandas" && extrasN % 4 === 0) ajustesLer();
+  if(ehAuxiliar()){
+    const dd = document.getElementById("dData"), hoje = agoraBrasilia().data;
+    if(dd && dd.value !== hoje) dd.value = hoje;
+  }
+}
+
+/* tudo o que é desta leva e se pinta junto com o resto (chamado no fim de renderAll) */
+function renderExtrasPainel(){
+  if(!authPerfil) return;
+  renderAjustes();
+  renderDispensas();
+  preencherSelectNomes("dispNome");
+  preencherSelectNomes("uNome");
+  const ativa = document.querySelector("nav.tabs button.active");
+  if(ptLidoEm && ativa && ativa.dataset.view === "protheus") ptPintar();
+  const dd = document.getElementById("dData");
+  if(dd){
+    if(ehAuxiliar()){ dd.value = agoraBrasilia().data; dd.disabled = true; }
+    else dd.disabled = false;
+  }
+}
+function preencherSelectNomes(id){
+  const sel = document.getElementById(id);
+  if(!sel) return;
+  const atual = sel.value;
+  const nomes = nomesEquipeCompleta().slice().sort((a,b)=> a.localeCompare(b));
+  const html = nomes.map(n=> `<option value="${esc(n)}">${esc(n)}</option>`).join("");
+  if(sel._html !== html){ sel.innerHTML = html; sel._html = html; }
+  if(atual && nomes.includes(atual)) sel.value = atual;
+}
+
+/* ------------------------------------------------------------
+   Demandas: ações por perfil, atrasos e ajustes
+------------------------------------------------------------ */
+var ajustesLista = [];
+function ajustePendenteDe(id){
+  return ajustesLista.find(a=> a.demanda_id === id && a.status === "pendente") || null;
+}
+function ehMinha(d){ return !!(authPerfil && d && mesmaPessoa(d.colaborador, authPerfil.nome)); }
+
+function acoesDemanda(d){
+  const id = jsArg(d.id);
+  let h = "";
+  if(!authPerfil || ehLider()){
+    h += `<button class="del-btn" onclick="editarDemanda(${id})">Editar</button>`;
+    if(d.status === "Atrasada") h += `<button class="btn-acao" onclick="regularizarDemanda(${id})">Regularizar</button>`;
+    h += `<button class="del-btn" onclick="removerDemanda(${id})">Excluir</button>`;
+  } else if(ehMinha(d) && (d.status === "Concluída" || d.status === "Atrasada")){
+    h += ajustePendenteDe(d.id)
+      ? `<span class="cel-sub">ajuste pedido</span>`
+      : `<button class="btn-acao" onclick="solicitarAjuste(${id})">Solicitar ajuste</button>`;
+  }
+  return `<div class="acoes">${h}</div>`;
+}
+function situacaoAtraso(d){
+  const r = d.regularizado;
+  const detalhe = r ? `<div class="cel-sub">${esc(primeiroNome(r.por || ""))} em ${esc(fmtDataHora(r.em))}: ${esc(r.justificativa || "")}</div>` : "";
+  if(d.status === "Atrasada"){
+    const aj = ajustePendenteDe(d.id);
+    return (r ? `<span class="badge warn">Atrasada · justificada</span>` : `<span class="badge bad">Atrasada</span>`)
+      + (d.atrasadaEm ? `<div class="cel-sub">desde ${esc(fmtDataHora(d.atrasadaEm))}</div>` : "")
+      + detalhe + (aj ? `<div class="cel-sub">ajuste pedido</div>` : "");
+  }
+  if(d.atrasadaEm){
+    return `<span class="badge good">Regularizada</span>` + (d.fim ? `<div class="cel-sub">terminou ${esc(d.fim)}</div>` : "") + detalhe;
+  }
+  return badgeStatusDemanda(d.status);
+}
+function acoesAtraso(d){
+  const id = jsArg(d.id);
+  if(ehLider() && d.status === "Atrasada")
+    return `<div class="acoes"><button class="btn-acao" onclick="regularizarDemanda(${id})">Regularizar</button></div>`;
+  if(ehAuxiliar() && ehMinha(d) && d.status === "Atrasada")
+    return `<div class="acoes">${ajustePendenteDe(d.id) ? `<span class="cel-sub">ajuste pedido</span>`
+      : `<button class="btn-acao" onclick="solicitarAjuste(${id})">Solicitar ajuste</button>`}</div>`;
+  return "";
+}
+
+async function regularizarDemanda(id){
+  if(!ehLider()) return;
+  const d = (state.demandasLog || []).find(x=> x.id === id);
+  if(!d) return;
+  const v = await uiPerguntar({
+    titulo:"Regularizar demanda atrasada",
+    texto: nomeCadastro(d.colaborador) + " · " + d.demanda + " · " + formatarDataBr(d.data) + " (início " + (d.inicio || "—")
+      + (previstoDe(d) ? ", previsto " + previstoDe(d) : "") + ")\nO registro do atraso fica no histórico.",
+    campos:[
+      { id:"fim", tipo:"time", rotulo:"Hora em que terminou (se terminou no dia)", valor:"",
+        ajuda:"Com a hora, a demanda vira Concluída e as horas entram nos indicadores. Em branco, o atraso fica só justificado." },
+      { id:"justificativa", tipo:"textarea", rotulo:"Justificativa", obrigatorio:true, minimo:5, max:500 }
+    ],
+    ok:"Regularizar",
+    validar: v=>{
+      if(v.fim && hhmmMin(v.fim) <= hhmmMin(d.inicio)) return "O término precisa ser depois do início (" + d.inicio + ").";
+    },
+    acao: async v=>{
+      const { error } = await authSb.rpc("painel_demanda_regularizar",
+        { p_id:id, p_fim:v.fim || "", p_justificativa:v.justificativa.trim() });
+      if(error) return erroTexto(error);
+    }
+  });
+  if(v){ await nuvemPuxar(true); renderAll(); uiToast("Demanda regularizada", d.demanda, 5000); }
+}
+
+async function solicitarAjuste(id){
+  const d = (state.demandasLog || []).find(x=> x.id === id);
+  if(!d || !authSb) return;
+  let alt = {};
+  const v = await uiPerguntar({
+    titulo:"Solicitar ajuste",
+    texto:"A demanda está travada. Corrija o que precisa mudar e diga o motivo: a líder aprova ou recusa.",
+    campos:[
+      { id:"data", tipo:"date", rotulo:"Data", valor:d.data },
+      { id:"inicio", tipo:"time", rotulo:"Início", valor:d.inicio || "" },
+      { id:"fim", tipo:"time", rotulo:"Término real", valor:d.fim || "" },
+      { id:"demanda", tipo:"text", rotulo:"Demanda", valor:d.demanda || "", max:120 },
+      { id:"justificativa", tipo:"textarea", rotulo:"Justificativa", obrigatorio:true, minimo:5, max:500 }
+    ],
+    ok:"Enviar o pedido",
+    validar: v=>{
+      alt = {};
+      if(v.data && v.data !== d.data) alt.data = v.data;
+      if(v.inicio && v.inicio !== (d.inicio || "")) alt.inicio = v.inicio;
+      if(v.fim && v.fim !== (d.fim || "")) alt.fim = v.fim;
+      if(v.demanda.trim() && v.demanda.trim() !== d.demanda) alt.demanda = v.demanda.trim();
+      if(alt.fim && d.status !== "Concluída") alt.status = "Concluída";
+      if(!Object.keys(alt).length) return "Mude pelo menos um campo.";
+      const ini = hhmmMin(v.inicio || d.inicio), fim = hhmmMin(v.fim || d.fim);
+      if(fim >= 0 && ini >= 0 && fim <= ini) return "O término precisa ser depois do início.";
+    },
+    acao: async v=>{
+      const { error } = await authSb.rpc("painel_ajuste_solicitar",
+        { p_demanda_id:id, p_justificativa:v.justificativa.trim(), p_alteracao:alt });
+      if(error) return erroTexto(error);
+    }
+  });
+  if(v){
+    uiToast("Pedido de ajuste enviado", "A líder foi avisada. O andamento aparece em Demandas → Pedidos de ajuste.", 7000);
+    ajustesLer();
+  }
+}
+
+async function ajustesLer(){
+  if(!authSb || !authPerfil) return;
+  try{
+    const { data, error } = await authSb.from("painel_ajuste").select("*")
+      .order("criado_em", { ascending:false }).limit(200);
+    if(error) throw error;
+    ajustesLista = data || [];
+  }catch(e){ console.warn("[ajustes]", e); return; }
+  renderAjustes();
+  /* os botões "Solicitar ajuste" dependem dessa lista */
+  const ativa = document.querySelector("nav.tabs button.active");
+  if(ativa && ativa.dataset.view === "demandas") renderDemandas();
+}
+var AJUSTE_ROTULOS = { data:"Data", inicio:"Início", fim:"Término", demanda:"Demanda", status:"Status" };
+function renderAjustes(){
+  const tbl = document.getElementById("tblAjustes");
+  if(!tbl) return;
+  if(!ajustesLista.length){
+    tbl.innerHTML = `<tr><td colspan="7"><div class="empty"><div class="display">Nenhum pedido de ajuste</div>Demanda concluída fica travada; quem fez pede o ajuste pelo botão da linha.</div></td></tr>`;
+    return;
+  }
+  tbl.innerHTML = ajustesLista.map(a=>{
+    const d = (state.demandasLog || []).find(x=> x.id === a.demanda_id);
+    const ant = a.anterior || {}, alt = a.alteracao || {};
+    const mud = Object.keys(alt).map(k=>
+      `${esc(AJUSTE_ROTULOS[k] || k)}: ${esc(k === "data" ? formatarDataBr(ant[k] || "") : (ant[k] || "—"))} → <strong>${esc(k === "data" ? formatarDataBr(alt[k]) : alt[k])}</strong>`).join("<br>");
+    let st;
+    if(a.status === "pendente") st = `<span class="badge warn">Pendente</span>`;
+    else if(a.status === "aprovado") st = `<span class="badge good">Aprovado</span>`;
+    else st = `<span class="badge bad">Recusado</span>`;
+    if(a.status !== "pendente")
+      st += `<div class="cel-sub">${esc(primeiroNome(a.decidido_por || ""))} em ${esc(fmtDataHora(a.decidido_em))}${a.resposta ? ": " + esc(a.resposta) : ""}</div>`;
+    const botoes = (ehLider() && a.status === "pendente")
+      ? `<div class="acoes"><button class="btn-acao" onclick="decidirAjuste(${a.id},true)">Aprovar</button><button class="btn-acao" onclick="decidirAjuste(${a.id},false)">Recusar</button></div>`
+      : "";
+    return `<tr>
+      <td class="nw">${esc(fmtDataHora(a.criado_em))}</td>
+      <td class="cel-nome">${esc(nomeCadastro(a.solicitante_nome))}</td>
+      <td class="cel-texto">${d ? esc(d.demanda) + `<div class="cel-sub">${esc(formatarDataBr(d.data))} · ${esc(d.inicio || "—")}–${esc(d.fim || "…")}</div>` : `<span class="cel-sub">demanda ${esc(a.demanda_id)}</span>`}</td>
+      <td>${mud || "—"}</td>
+      <td class="cel-texto">${esc(a.justificativa)}</td>
+      <td>${st}</td>
+      <td>${botoes}</td>
+    </tr>`;
+  }).join("");
+}
+async function decidirAjuste(id, aprovar){
+  if(!ehLider()) return;
+  const a = ajustesLista.find(x=> x.id === id);
+  if(!a) return;
+  const v = await uiPerguntar({
+    titulo: aprovar ? "Aprovar o ajuste" : "Recusar o ajuste",
+    texto: aprovar ? "A demanda muda como pedido por " + primeiroNome(a.solicitante_nome) + ". O antes e o depois ficam no histórico."
+                   : "Diga o motivo: " + primeiroNome(a.solicitante_nome) + " vê a resposta.",
+    campos:[{ id:"resposta", tipo:"textarea", rotulo: aprovar ? "Comentário (opcional)" : "Motivo da recusa",
+      obrigatorio:!aprovar, minimo: aprovar ? 0 : 3, max:500 }],
+    ok: aprovar ? "Aprovar" : "Recusar",
+    acao: async v=>{
+      const { error } = await authSb.rpc("painel_ajuste_decidir",
+        { p_id:id, p_aprovar:!!aprovar, p_resposta:(v.resposta || "").trim() || null });
+      if(error) return erroTexto(error);
+    }
+  });
+  if(v){ await nuvemPuxar(true); renderAll(); ajustesLer(); sinoLer(); }
+}
+
+/* ------------------------------------------------------------
+   Central de notificações (sino)
+------------------------------------------------------------ */
+var sinoLista = [], sinoVistos = null, sinoAberto = false;
+function sinoIniciar(){
+  if(document.getElementById("sinoPainel")) return;
+  const p = document.createElement("div");
+  p.id = "sinoPainel"; p.className = "sino-painel"; p.style.display = "none";
+  document.body.appendChild(p);
+  document.getElementById("btnSino").addEventListener("click", e=>{
+    e.stopPropagation();
+    if(sinoAberto) sinoFechar(); else sinoAbrir();
+  });
+  document.addEventListener("click", e=>{
+    if(sinoAberto && !p.contains(e.target)) sinoFechar();
+  });
+  window.addEventListener("resize", ()=>{ if(sinoAberto) sinoPosicionar(); });
+  p.addEventListener("click", async e=>{
+    e.stopPropagation();
+    if(e.target.closest("#sinoTodas")){
+      await authSb.from("painel_notificacao").update({ lida_em:new Date().toISOString() }).is("lida_em", null);
+      sinoLer();
+      return;
+    }
+    const it = e.target.closest(".sino-item");
+    if(!it) return;
+    const n = sinoLista.find(x=> String(x.id) === it.dataset.id);
+    if(!n) return;
+    if(!n.lida_em){
+      n.lida_em = new Date().toISOString();
+      authSb.from("painel_notificacao").update({ lida_em:n.lida_em }).eq("id", n.id).then(()=> sinoLer());
+    }
+    sinoFechar();
+    sinoSeguir(n.link);
+  });
+  sinoLer();
+}
+function sinoPosicionar(){
+  const p = document.getElementById("sinoPainel"), b = document.getElementById("btnSino");
+  const r = b.getBoundingClientRect();
+  p.style.top = Math.round(r.bottom + 6) + "px";
+  const largura = Math.min(380, window.innerWidth - 32);
+  let esq = Math.round(r.right - largura);
+  esq = Math.max(16, Math.min(esq, window.innerWidth - largura - 16));
+  p.style.left = esq + "px";
+}
+function sinoAbrir(){ sinoAberto = true; sinoPintar(); sinoPosicionar(); document.getElementById("sinoPainel").style.display = ""; }
+function sinoFechar(){ sinoAberto = false; const p = document.getElementById("sinoPainel"); if(p) p.style.display = "none"; }
+function sinoQuando(iso){
+  const s = (Date.now() - new Date(iso).getTime())/1000;
+  if(s < 60) return "agora";
+  if(s < 3600) return "há " + Math.floor(s/60) + " min";
+  if(s < 86400) return "há " + Math.floor(s/3600) + " h";
+  return fmtDataHora(iso);
+}
+async function sinoLer(){
+  if(!authSb || !authPerfil) return;
+  let data;
+  try{
+    const r = await authSb.from("painel_notificacao").select("id,tipo,titulo,texto,link,criado_em,lida_em")
+      .order("criado_em", { ascending:false }).limit(50);
+    if(r.error) throw r.error;
+    data = r.data || [];
+  }catch(e){ console.warn("[sino]", e); return; }
+  if(sinoVistos === null){
+    sinoVistos = new Set(data.map(n=> n.id));
+  } else {
+    /* chegou coisa nova de outra pessoa ou do servidor: um aviso só, que some sozinho */
+    const chegaram = data.filter(n=> !sinoVistos.has(n.id) && !n.lida_em && n.tipo !== "previsto" && n.tipo !== "desempenho");
+    data.forEach(n=> sinoVistos.add(n.id));
+    if(chegaram.length === 1){
+      const n = chegaram[0];
+      uiToast(n.titulo, n.texto, 8000, [{ t:"Abrir", f:()=>{ sinoMarcarLida(n); sinoSeguir(n.link); } }]);
+    } else if(chegaram.length > 1){
+      uiToast(chegaram.length + " notificações novas", "Estão no sino, no alto da tela.", 8000, [{ t:"Ver", f:()=> setTimeout(sinoAbrir, 0) }]);
+    }
+  }
+  sinoLista = data;
+  const n = data.filter(x=> !x.lida_em).length;
+  const cont = document.getElementById("sinoCont");
+  cont.textContent = n > 99 ? "99+" : String(n);
+  cont.style.display = n ? "" : "none";
+  if(sinoAberto) sinoPintar();
+}
+function sinoMarcarLida(n){
+  if(n.lida_em) return;
+  n.lida_em = new Date().toISOString();
+  authSb.from("painel_notificacao").update({ lida_em:n.lida_em }).eq("id", n.id).then(()=> sinoLer());
+}
+function sinoPintar(){
+  const p = document.getElementById("sinoPainel");
+  const nLidas = sinoLista.filter(x=> !x.lida_em).length;
+  p.innerHTML = `<div class="sino-topo"><span>Notificações</span>${nLidas ? `<button class="btn-acao" id="sinoTodas" type="button">Marcar todas como lidas</button>` : ""}</div>`
+    + (sinoLista.length ? sinoLista.map(n=> `<div class="sino-item${n.lida_em ? "" : " nova"}" data-id="${n.id}">
+        <div>${esc(n.titulo)}</div>${n.texto ? `<div class="texto">${esc(n.texto).replace(/\n/g, "<br>")}</div>` : ""}
+        <div class="quando">${esc(sinoQuando(n.criado_em))}${n.lida_em ? "" : " · não lida"}</div></div>`).join("")
+      : `<div class="sino-item" style="cursor:default;color:var(--text-muted);">Nada por aqui.</div>`);
+}
+function sinoSeguir(link){
+  link = String(link || "");
+  if(link.indexOf("desempenho:") === 0) resumoMostrar(link.slice(11));
+  else if(link === "pedidos") abaAbrir("protheus");
+  else if(link === "demandas") abaAbrir("demandas");
+}
+
+/* ------------------------------------------------------------
+   Aviso 6 minutos antes do término previsto (não bloqueia nada)
+------------------------------------------------------------ */
+var previstoAvisados = new Set();
+async function avisoPrevisto(){
+  if(!authPerfil || !authSb) return;
+  const ag = agoraBrasilia();
+  const minhas = (state.demandasLog || []).filter(d=> d.status === "Em andamento" && d.data === ag.data && ehMinha(d));
+  for(const d of minhas){
+    const prev = previstoDe(d), pm = hhmmMin(prev);
+    if(pm < 0 || ag.min < pm - 6 || ag.min >= pm + 60) continue;
+    const chave = "previsto:" + d.id + ":" + prev;
+    if(previstoAvisados.has(chave)) continue;
+    previstoAvisados.add(chave);
+    const titulo = "Atenção! Sua demanda está prevista para finalizar às " + prev.replace(":", "h")
+      + ". Não esqueça de registrar a finalização.";
+    /* a chave única do banco garante um aviso só, mesmo com o painel aberto em dois PCs */
+    const { error } = await authSb.from("painel_notificacao").insert({ destinatario:authPerfil.user_id,
+      tipo:"previsto", titulo, texto:String(d.demanda || "").slice(0, 2000), link:"demandas", chave });
+    if(error){ if(error.code !== "23505") previstoAvisados.delete(chave); continue; }
+    uiToast(titulo, d.demanda, 0, [{ t:"Ir para Demandas", f:()=> abaAbrir("demandas") }]);
+    sinoLer();
+  }
+}
+
+/* ------------------------------------------------------------
+   Resumo diário de produtividade (só a líder, 1x por dia)
+------------------------------------------------------------ */
+var resumoVerificadoDia = null;
+function diaUtilAnterior(dia){
+  const d = new Date(dia + "T12:00:00");
+  for(let i = 0; i < 15; i++){
+    d.setDate(d.getDate() - 1);
+    const wd = d.getDay();
+    if(wd === 0 || wd === 6) continue;
+    const iso = isoLocal(d);
+    if(feriadosDoAno(d.getFullYear()).has(iso)) continue;
+    return iso;
+  }
+  return null;
+}
+function dispensaDe(nome, dia){
+  return (state.dispensas || []).find(x=> mesmaPessoa(x.nome, nome) && x.de <= dia && dia <= (x.ate || x.de)) || null;
+}
+/* Mesma conta da tabela "Horas por dia" (Demandas): lançamentos + demandas concluídas. */
+function resumoCalcular(dia){
+  const meta = Number(state.metasProducao && state.metasProducao.metaHorasMinDia) || 0;
+  const metaMin = Math.round(meta*60);
+  const nomes = [];
+  (state.horasProducaoNomes || []).concat(state.horasGestaoNomes || []).forEach(n=>{
+    if(!n || nomes.some(x=> mesmaPessoa(x, n))) return;
+    /* a líder não aparece no próprio resumo: ele é sobre a equipe */
+    if(authPerfil && mesmaPessoa(n, authPerfil.nome)) return;
+    const p = pessoaDoNome(n);
+    if(p && !pessoaAtiva(p)) return;
+    nomes.push(n);
+  });
+  const j = justificativaDoDia(dia);
+  return nomes.map(nome=>{
+    let minLanc = 0, temLanc = false, minDem = 0, temDem = false, pendentes = 0;
+    (state.lancamentos || []).forEach(l=>{
+      if(l.data === dia && String(l.colaborador || "").toLowerCase() === nome.toLowerCase()){
+        minLanc += minutosEstimadoLancamento(l); temLanc = true;
+      }
+    });
+    (state.demandasLog || []).forEach(d=>{
+      if(d.data === dia && mesmaPessoa(nome, d.colaborador)){
+        temDem = true; minDem += minutosDemanda(d);
+        if(d.status !== "Concluída") pendentes++;
+      }
+    });
+    const feito = Math.round(minLanc + minDem);
+    const disp = dispensaDe(nome, dia);
+    let situacao, classe, detalhe = "";
+    if(disp){ situacao = "Dispensado"; classe = "good"; detalhe = disp.motivo || ""; }
+    else if(j && j.metaConsiderada){ situacao = "Dia justificado"; classe = "good"; detalhe = j.motivo || ""; }
+    else if(metaMin <= 0){ situacao = "Sem meta"; classe = ""; }
+    else if(!temLanc && !temDem){ situacao = "Sem registro"; classe = "warn"; detalhe = "nenhum lançamento nem demanda no dia"; }
+    else if(feito >= metaMin){ situacao = "Meta atingida"; classe = "good"; detalhe = "+" + fmtHM(feito - metaMin); }
+    else { situacao = "Meta não atingida"; classe = "bad"; detalhe = "faltaram " + fmtHM(metaMin - feito); }
+    if(pendentes) detalhe += (detalhe ? " · " : "") + pendentes + " demanda(s) não concluída(s), fora da conta";
+    return { nome, feito, metaMin, situacao, classe, detalhe };
+  });
+}
+function resumoMostrar(dia){
+  const linhas = resumoCalcular(dia);
+  const titulo = "Resumo de produtividade — " + dia.slice(8, 10) + "/" + dia.slice(5, 7);
+  const html = linhas.length ? `<table class="resumo-tbl">${linhas.map(l=> `<tr>
+      <td><a href="#" data-desemp-nome="${esc(l.nome)}" data-desemp-dia="${esc(dia)}">${esc(nomeCadastro(l.nome).split(" ")[0])}</a></td>
+      <td class="nw">${fmtHM(l.feito)} de ${fmtHM(l.metaMin)} previstas</td>
+      <td><span class="badge ${l.classe}">${esc(l.situacao)}</span>${l.detalhe ? `<div class="cel-sub">${esc(l.detalhe)}</div>` : ""}</td>
+    </tr>`).join("")}</table>
+    <p class="cel-sub" style="margin-top:10px;">Conta lançamentos de produção e demandas concluídas. Demanda em andamento ou atrasada não entra.</p>`
+    : `<p class="ui-modal-texto">Ninguém configurado em "Horas por dia" (Configurações).</p>`;
+  return uiPerguntar({ titulo, html, ok:"Fechar", semCancelar:true });
+}
+async function resumoDiarioVerificar(){
+  if(!ehLider() || !authSb) return;
+  const hoje = agoraBrasilia().data;
+  if(resumoVerificadoDia === hoje) return;
+  resumoVerificadoDia = hoje;
+  const dia = diaUtilAnterior(hoje);
+  if(!dia) return;
+  const linhas = resumoCalcular(dia);
+  if(!linhas.length) return;
+  const titulo = "Resumo de produtividade — " + dia.slice(8, 10) + "/" + dia.slice(5, 7);
+  const texto = linhas.map(l=> nomeCadastro(l.nome).split(" ")[0] + ": " + fmtHM(l.feito) + " de " + fmtHM(l.metaMin)
+    + " previstas — " + l.situacao + (l.detalhe ? " (" + l.detalhe + ")" : "")).join("\n");
+  /* a notificação é o registro de que o resumo já saiu hoje (chave única) */
+  const { error } = await authSb.from("painel_notificacao").insert({ destinatario:authPerfil.user_id,
+    tipo:"desempenho", titulo, texto:texto.slice(0, 2000), link:"desempenho:" + dia, chave:"desempenho:" + hoje });
+  if(error){ if(error.code !== "23505") resumoVerificadoDia = null; return; }
+  sinoLer();
+  resumoMostrar(dia);
+}
+function irParaDesempenho(nome, dia){
+  uiFecharModais();
+  const p = String(dia || "").split("-");
+  if(p.length === 3){
+    const selM = document.getElementById("filterMonth"), selA = document.getElementById("filterYear");
+    selM.value = String(parseInt(p[1], 10));
+    selA.value = String(parseInt(p[0], 10));
+  }
+  abaAbrir("desempenho");
+  setTimeout(()=>{
+    const alvos = Array.from(document.querySelectorAll("#view-desempenho .meta-diaria-bloco h4, #view-desempenho .pname"));
+    const alvo = nome ? alvos.find(el=> mesmaPessoa(el.textContent.trim(), nome)) : null;
+    const el = alvo ? (alvo.closest(".meta-diaria-bloco, .person-card") || alvo) : document.getElementById("view-desempenho");
+    el.scrollIntoView({ behavior:"smooth", block:"start" });
+    if(alvo){ el.style.outline = "2px solid var(--navy)"; setTimeout(()=>{ el.style.outline = ""; }, 2500); }
+  }, 80);
+}
+document.addEventListener("click", e=>{
+  const a = e.target.closest && e.target.closest("[data-desemp-dia]");
+  if(!a) return;
+  e.preventDefault();
+  irParaDesempenho(a.getAttribute("data-desemp-nome") || "", a.getAttribute("data-desemp-dia"));
+});
+
+/* ------------------------------------------------------------
+   Dispensas de meta (só a líder)
+------------------------------------------------------------ */
+document.getElementById("btnAddDispensa").addEventListener("click", ()=>{
+  if(!ehLider()) return;
+  const msg = document.getElementById("dispensaMsg");
+  const erro = t=>{ msg.textContent = t; msg.style.color = "var(--bad)"; };
+  const nome = document.getElementById("dispNome").value;
+  const de = document.getElementById("dispDe").value;
+  const ate = document.getElementById("dispAte").value || de;
+  const motivo = document.getElementById("dispMotivo").value.trim();
+  if(!nome || !de) return erro("Escolha a pessoa e o primeiro dia.");
+  if(ate < de) return erro("O último dia não pode ser antes do primeiro.");
+  if(motivo.length < 3) return erro("Escreva o motivo (férias, atestado, treinamento…).");
+  if(!Array.isArray(state.dispensas)) state.dispensas = [];
+  const item = { id:"disp-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), nome, de, ate,
+    motivo:motivo.slice(0, 300), criadoPor:authPerfil.nome, criadoEm:new Date().toISOString() };
+  state.dispensas.push(item);
+  saveState();
+  logRegistrar("dispensa", "Dispensou " + nome + " da meta: " + formatarDataBr(de) + (ate !== de ? " a " + formatarDataBr(ate) : "")
+    + " — " + item.motivo, item);
+  document.getElementById("dispDe").value = "";
+  document.getElementById("dispAte").value = "";
+  document.getElementById("dispMotivo").value = "";
+  msg.textContent = "Dispensa registrada."; msg.style.color = "var(--good)";
+  setTimeout(()=>{ msg.textContent = ""; }, 3000);
+  renderAll();
+});
+function renderDispensas(){
+  const tbl = document.getElementById("tblDispensas");
+  if(!tbl) return;
+  const lista = (state.dispensas || []).slice().sort((a,b)=> b.de.localeCompare(a.de));
+  if(!lista.length){
+    tbl.innerHTML = `<tr><td colspan="5"><div class="empty"><div class="display">Nenhuma dispensa registrada</div>Férias, atestado ou treinamento: a pessoa sai do resumo diário nesses dias.</div></td></tr>`;
+    return;
+  }
+  tbl.innerHTML = lista.map(x=> `<tr>
+    <td class="cel-nome">${esc(nomeCadastro(x.nome))}</td>
+    <td class="nw">${esc(formatarDataBr(x.de))}${x.ate && x.ate !== x.de ? " a " + esc(formatarDataBr(x.ate)) : ""}</td>
+    <td class="cel-texto">${esc(x.motivo)}</td>
+    <td class="cel-sub">${esc(primeiroNome(x.criadoPor || ""))} · ${esc(fmtDataHora(x.criadoEm))}</td>
+    <td><button class="del-btn" onclick="removerDispensa(${jsArg(x.id)})">Excluir</button></td>
+  </tr>`).join("");
+}
+async function removerDispensa(id){
+  if(!ehLider()) return;
+  const x = (state.dispensas || []).find(d=> d.id === id);
+  if(!x) return;
+  const ok = await uiPerguntar({ titulo:"Excluir a dispensa?", texto:nomeCadastro(x.nome) + " · " + formatarDataBr(x.de)
+    + (x.ate && x.ate !== x.de ? " a " + formatarDataBr(x.ate) : "") + "\n" + x.motivo, ok:"Excluir" });
+  if(!ok) return;
+  state.dispensas = state.dispensas.filter(d=> d.id !== id);
+  saveState();
+  logRegistrar("dispensa", "Excluiu a dispensa de " + x.nome + " (" + formatarDataBr(x.de) + ")", x);
+  renderAll();
+}
+
+/* ------------------------------------------------------------
+   Usuários (só a líder). As funções do banco gravam o log.
+------------------------------------------------------------ */
+var usuariosLista = [];
+function senhaProvisoria(){
+  const A = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789";
+  const v = new Uint32Array(12);
+  crypto.getRandomValues(v);
+  return Array.from(v, x=> A[x % A.length]).join("");
+}
+async function usuariosLer(){
+  if(!ehLider() || !authSb) return;
+  const tbl = document.getElementById("tblUsuarios");
+  const { data, error } = await authSb.rpc("painel_usuarios_listar");
+  if(error){
+    tbl.innerHTML = `<tr><td colspan="6"><div class="empty">${esc(erroTexto(error))}</div></td></tr>`;
+    return;
+  }
+  usuariosLista = data || [];
+  renderUsuarios();
+}
+function renderUsuarios(){
+  const tbl = document.getElementById("tblUsuarios");
+  if(!usuariosLista.length){
+    tbl.innerHTML = `<tr><td colspan="6"><div class="empty"><div class="display">Nenhum acesso criado</div></div></td></tr>`;
+    return;
+  }
+  tbl.innerHTML = usuariosLista.map(u=>{
+    const eu = authPerfil && u.user_id === authPerfil.user_id;
+    const b = (acao, t)=> `<button class="btn-acao" type="button" data-u-acao="${acao}" data-u-id="${esc(u.user_id)}">${t}</button>`;
+    return `<tr>
+      <td class="cel-nome">${esc(u.nome)}${eu ? ` <span class="cel-sub">(você)</span>` : ""}</td>
+      <td>${esc(u.email)}</td>
+      <td>${u.papel === "lider" ? "Líder" : "Auxiliar"}</td>
+      <td>${u.ativo ? `<span class="badge good">Ativo</span>` : `<span class="badge bad">Desativado</span>`}${u.trocar_senha ? `<div class="cel-sub">cria a senha no 1º acesso</div>` : ""}</td>
+      <td class="nw">${u.ultimo_acesso ? esc(fmtDataHora(u.ultimo_acesso)) : `<span class="cel-sub">nunca entrou</span>`}</td>
+      <td><div class="acoes" style="flex-wrap:wrap;">
+        ${b("papel", u.papel === "lider" ? "Tornar auxiliar" : "Tornar líder")}
+        ${b("ativo", u.ativo ? "Desativar" : "Reativar")}
+        ${u.conta_do_painel ? b("senha", "Nova senha") : ""}
+        ${eu ? "" : b("excluir", "Excluir")}
+      </div></td>
+    </tr>`;
+  }).join("");
+}
+document.getElementById("tblUsuarios").addEventListener("click", async e=>{
+  const bt = e.target.closest("[data-u-acao]");
+  if(!bt || !ehLider()) return;
+  const u = usuariosLista.find(x=> x.user_id === bt.dataset.uId);
+  if(!u) return;
+  const acao = bt.dataset.uAcao;
+  if(acao === "papel"){
+    const novo = u.papel === "lider" ? "auxiliar" : "lider";
+    const ok = await uiPerguntar({ titulo: novo === "lider" ? "Tornar líder?" : "Tornar auxiliar?",
+      texto: u.nome + (novo === "lider" ? " passa a ver Lançamentos, Configurações, Logs e Usuários, e a editar tudo."
+                                         : " passa a registrar e concluir só as próprias demandas."),
+      ok:"Confirmar",
+      acao: async ()=>{
+        const { error } = await authSb.rpc("painel_usuario_alterar", { p_user_id:u.user_id, p_nome:null, p_papel:novo, p_ativo:null });
+        if(error) return erroTexto(error);
+      } });
+    if(ok) usuariosLer();
+  } else if(acao === "ativo"){
+    const ok = await uiPerguntar({ titulo: u.ativo ? "Desativar o acesso?" : "Reativar o acesso?",
+      texto: u.ativo ? u.nome + " não consegue mais entrar no painel. O histórico continua." : u.nome + " volta a entrar com a mesma senha.",
+      ok: u.ativo ? "Desativar" : "Reativar",
+      acao: async ()=>{
+        const { error } = await authSb.rpc("painel_usuario_alterar", { p_user_id:u.user_id, p_nome:null, p_papel:null, p_ativo:!u.ativo });
+        if(error) return erroTexto(error);
+      } });
+    if(ok) usuariosLer();
+  } else if(acao === "senha"){
+    const senha = senhaProvisoria();
+    const ok = await uiPerguntar({ titulo:"Gerar senha nova?", texto:"A senha atual de " + u.nome + " deixa de valer. No próximo acesso o painel pede para criar uma própria.",
+      ok:"Gerar",
+      acao: async ()=>{
+        const { error } = await authSb.rpc("painel_usuario_senha", { p_user_id:u.user_id, p_senha:senha });
+        if(error) return erroTexto(error);
+      } });
+    if(ok){ usuarioMostrarSenha(u.nome, u.email, senha); usuariosLer(); }
+  } else if(acao === "excluir"){
+    const ok = await uiPerguntar({ titulo:"Excluir o acesso?", texto:u.nome + " sai do painel de vez. O que essa pessoa registrou continua no histórico. Para só bloquear por um tempo, use Desativar.",
+      ok:"Excluir",
+      acao: async ()=>{
+        const { error } = await authSb.rpc("painel_usuario_excluir", { p_user_id:u.user_id });
+        if(error) return erroTexto(error);
+      } });
+    if(ok) usuariosLer();
+  }
+});
+function usuarioMostrarSenha(nome, email, senha){
+  return uiPerguntar({ titulo:"Senha provisória", semCancelar:true, ok:"Já anotei",
+    html:`<p class="ui-modal-texto">Passe para ${esc(nome)} pessoalmente, não em grupo.</p>
+      <p class="ui-modal-texto">E-mail: <strong>${esc(email)}</strong><br>Senha provisória: <strong style="font-family:monospace;font-size:17px;letter-spacing:1px;">${esc(senha)}</strong></p>
+      <p class="ui-modal-texto">No primeiro acesso o painel pede uma senha própria. Esta janela não mostra a senha de novo.</p>` });
+}
+document.getElementById("btnCriarUsuario").addEventListener("click", async ()=>{
+  if(!ehLider()) return;
+  const msg = document.getElementById("usuarioMsg");
+  const erro = t=>{ msg.textContent = t; msg.style.color = "var(--bad)"; };
+  const nome = document.getElementById("uNome").value;
+  const email = document.getElementById("uEmail").value.trim().toLowerCase();
+  const papel = document.getElementById("uPapel").value;
+  if(!nome) return erro("Escolha a pessoa (ela precisa estar no cadastro da equipe).");
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return erro("E-mail inválido.");
+  const b = document.getElementById("btnCriarUsuario");
+  b.disabled = true; msg.textContent = "Criando…"; msg.style.color = "var(--text-muted)";
+  const senha = senhaProvisoria();
+  try{
+    const { data, error } = await authSb.rpc("painel_usuario_criar", { p_email:email, p_nome:nome, p_papel:papel, p_senha:senha });
+    if(error){ erro(erroTexto(error)); return; }
+    msg.textContent = "";
+    document.getElementById("uEmail").value = "";
+    if(data && data.criado) await usuarioMostrarSenha(nome, email, senha);
+    else await uiAvisar("Acesso liberado", nome + " já tinha conta com este e-mail (do painel de abastecimento). Entra com a mesma senha de lá; se não lembrar, usa “Esqueci minha senha” na tela de entrada.");
+    usuariosLer();
+  }catch(x){ erro(erroTexto(x)); }
+  finally{ b.disabled = false; }
+});
+
+/* ------------------------------------------------------------
+   Pedidos Protheus (RELATÓRIO 0101), sincronizado pelo banco de hora em hora
+------------------------------------------------------------ */
+var ptItens = [], ptAcomp = new Map(), ptSyncUlt = null, ptLidoEm = 0, ptAbertos = new Set(), ptLendo = false;
+var PT_COLUNAS = "chave,filial,pedido,item,cliente,produto,qt_liberada,est_eq01,est_eq98,est_bb01,status_origem,transporte,"
+  + "tipo_op,data_entrega,data_lib_financeiro,dt_lib_fin,hr_lib_fin,dt_lib_est,hr_lib_est,dt_cadastro,problemas,"
+  + "primeiro_visto,alterado_em,presente,sumiu_em";
+async function ptLer(){
+  if(!authSb || !authPerfil || ptLendo) return;
+  ptLendo = true;
+  const msg = document.getElementById("ptMsg");
+  try{
+    const s = await authSb.from("painel_pedido_sync").select("*").order("id", { ascending:false }).limit(1);
+    if(s.error) throw s.error;
+    ptSyncUlt = (s.data && s.data[0]) || null;
+    const saidos = document.getElementById("ptSaidos").checked;
+    const desde = new Date(Date.now() - 7*864e5).toISOString();
+    const itens = [];
+    for(let de = 0; de < 50000; de += 1000){
+      let q = authSb.from("painel_pedido_item").select(PT_COLUNAS).order("chave");
+      q = saidos ? q.or('presente.eq.true,sumiu_em.gte."' + desde + '"') : q.eq("presente", true);
+      const r = await q.range(de, de + 999);
+      if(r.error) throw r.error;
+      itens.push(...r.data);
+      if(r.data.length < 1000) break;
+    }
+    const ac = new Map();
+    for(let de = 0; de < 50000; de += 1000){
+      const r = await authSb.from("painel_pedido_acomp")
+        .select("chave,demanda_id,justificativa_bloqueio,responsavel,observacao,atualizado_por,atualizado_em")
+        .order("chave").range(de, de + 999);
+      if(r.error) throw r.error;
+      r.data.forEach(x=> ac.set(x.chave, x));
+      if(r.data.length < 1000) break;
+    }
+    ptItens = itens; ptAcomp = ac; ptLidoEm = Date.now();
+    if(msg.dataset.erro){ msg.textContent = ""; delete msg.dataset.erro; }
+  }catch(e){
+    msg.textContent = "Não consegui ler os pedidos: " + erroTexto(e);
+    msg.style.color = "var(--bad)"; msg.dataset.erro = "1";
+    ptLidoEm = Date.now();
+  }finally{ ptLendo = false; }
+  ptPintar();
+}
+function podeAcompanharPedidos(){
+  if(ehLider()) return true;
+  if(!authPerfil) return false;
+  const p = pessoaDoNome(authPerfil.nome);
+  return !!(p && /pedidos trancados/i.test(String(p.demandas || "")));
+}
+function ptNum(v){
+  if(v === null || v === undefined || v === "") return `<span class="cel-sub">—</span>`;
+  const n = Number(v);
+  const t = n.toLocaleString("pt-BR", { maximumFractionDigits:2 });
+  return n < 0 ? `<span class="num-neg">${t}</span>` : t;
+}
+function ptData(iso){ return iso ? formatarDataBr(String(iso).slice(0, 10)) : "—"; }
+function ptOpcoes(sel, valores, todos){
+  const atual = sel.value;
+  const html = `<option value="">${esc(todos)}</option>` + valores.map(v=> `<option value="${esc(v)}">${esc(v)}</option>`).join("");
+  if(sel._html !== html){ sel.innerHTML = html; sel._html = html; }
+  sel.value = valores.includes(atual) ? atual : "";
+}
+function ptPintar(){
+  const tbl = document.getElementById("tblProtheus");
+  if(!tbl) return;
+  const sy = document.getElementById("ptSync");
+  const q = ptSyncUlt;
+  if(!q) sy.textContent = "Ainda não houve sincronização com a planilha.";
+  else if(q.ok === false)
+    sy.innerHTML = `<span class="badge bad">Falhou</span> Última tentativa em ${esc(fmtDataHora(q.fim || q.inicio))}: ${esc(q.erro || "erro")}. Os dados abaixo são da última sincronização que deu certo.`;
+  else if(q.ok === true)
+    sy.innerHTML = `Última sincronização: <strong>${esc(fmtDataHora(q.fim || q.inicio))}</strong>${q.origem === "manual" ? " (manual)" : ""} · ${Number(q.linhas || 0)} linhas · ${Number(q.novos || 0)} novas, ${Number(q.alterados || 0)} alteradas, ${Number(q.sumidos || 0)} saíram`
+      + (q.atualizacao_planilha ? ` · planilha atualizada em ${esc(fmtDataHora(q.atualizacao_planilha))}` : "")
+      + (q.avisos && q.avisos.length ? `<div class="cel-sub">${q.avisos.map(esc).join(" · ")}</div>` : "");
+  else sy.textContent = "Sincronizando desde " + fmtDataHora(q.inicio) + "…";
+
+  const selSt = document.getElementById("ptStatus"), selTr = document.getElementById("ptTransp");
+  ptOpcoes(selSt, Array.from(new Set(ptItens.map(i=> i.status_origem || "(vazio)"))).sort(), "Todos");
+  ptOpcoes(selTr, Array.from(new Set(ptItens.map(i=> i.transporte || "(vazio)"))).sort(), "Todos");
+  const fSt = selSt.value, fTr = selTr.value;
+  const busca = normNome(document.getElementById("ptBusca").value);
+  const semDem = document.getElementById("ptSemDemanda").checked;
+  const temDem = it=>{ const a = ptAcomp.get(it.chave); return !!(a && a.demanda_id); };
+  const itens = ptItens.filter(it=>{
+    if(fSt && (it.status_origem || "(vazio)") !== fSt) return false;
+    if(fTr && (it.transporte || "(vazio)") !== fTr) return false;
+    if(semDem && temDem(it)) return false;
+    if(busca && !normNome([it.filial, it.pedido, it.item, it.cliente, it.produto].join(" ")).includes(busca)) return false;
+    return true;
+  });
+  const grupos = new Map();
+  itens.forEach(it=>{
+    const k = it.filial + "|" + it.pedido;
+    if(!grupos.has(k)) grupos.set(k, []);
+    grupos.get(k).push(it);
+  });
+  const nSem = itens.filter(it=> it.presente && !temDem(it)).length;
+  const nProb = itens.filter(it=> it.problemas && it.problemas.length).length;
+  document.getElementById("ptKpis").innerHTML = [
+    ["Pedidos", grupos.size, "com os filtros atuais", ""],
+    ["Itens", itens.length, "linhas de pedido", ""],
+    ["Sem demanda vinculada", nSem, "itens na planilha sem demanda", nSem ? "bad" : "good"],
+    ["Valores inválidos", nProb, "#REF!, negativo ou ilegível", nProb ? "bad" : "good"]
+  ].map(([l, v, s, c])=> `<div class="kpi-card ${c}"><div class="label">${l}</div><div class="value">${Number(v).toLocaleString("pt-BR")}</div><div class="sub">${s}</div></div>`).join("");
+
+  if(!ptItens.length){
+    tbl.innerHTML = `<tr><td colspan="7"><div class="empty"><div class="display">Nenhum pedido carregado</div>${ptSyncUlt ? "A planilha veio vazia ou ainda não foi lida." : "A sincronização roda de hora em hora."}</div></td></tr>`;
+    return;
+  }
+  if(!itens.length){
+    tbl.innerHTML = `<tr><td colspan="7"><div class="empty"><div class="display">Nada com esses filtros</div></div></td></tr>`;
+    return;
+  }
+  const ordem = Array.from(grupos.entries()).sort((a, b)=>{
+    const ea = a[1].map(i=> i.data_entrega || "9999").sort()[0], eb = b[1].map(i=> i.data_entrega || "9999").sort()[0];
+    return ea.localeCompare(eb) || a[0].localeCompare(b[0]);
+  });
+  const pode = podeAcompanharPedidos();
+  const demPorId = new Map((state.demandasLog || []).map(d=> [d.id, d]));
+  tbl.innerHTML = ordem.map(([k, its])=>{
+    const aberto = ptAbertos.has(k);
+    const p0 = its[0];
+    const sts = Array.from(new Set(its.map(i=> i.status_origem || "—")));
+    const entrega = its.map(i=> i.data_entrega).filter(Boolean).sort()[0];
+    const qt = its.reduce((s, i)=> s + (Number(i.qt_liberada) || 0), 0);
+    const sem = its.filter(i=> i.presente && !temDem(i)).length;
+    const prob = its.filter(i=> i.problemas && i.problemas.length).length;
+    const saiu = its.every(i=> !i.presente);
+    let h = `<tr class="pt-grupo" data-pt-g="${esc(k)}">
+      <td class="nw"><strong>${aberto ? "▾" : "▸"} ${esc(p0.pedido)}</strong><div class="cel-sub">filial ${esc(p0.filial)}</div></td>
+      <td class="cel-texto">${esc(p0.cliente || "—")}</td>
+      <td class="num">${its.length}</td>
+      <td class="num">${ptNum(qt)}</td>
+      <td>${sts.map(esc).join(", ")}${saiu ? `<div class="cel-sub">saiu da planilha</div>` : ""}</td>
+      <td class="nw">${entrega ? "entrega " + esc(ptData(entrega)) : "—"}</td>
+      <td>${sem ? `<span class="badge warn">${sem} sem demanda</span>` : `<span class="badge good">vinculado</span>`}${prob ? ` <span class="badge bad">${prob} inválido(s)</span>` : ""}</td>
+    </tr>`;
+    if(aberto){
+      h += its.map(it=>{
+        const a = ptAcomp.get(it.chave) || {};
+        const d = a.demanda_id ? demPorId.get(a.demanda_id) : null;
+        const acomp = [
+          a.demanda_id ? `Demanda: ${d ? esc(d.demanda) + " (" + esc(primeiroNome(d.colaborador)) + ", " + esc(formatarDataBr(d.data)) + ", " + esc(d.status) + ")" : esc(a.demanda_id)}`
+                       : (it.presente ? `<span class="badge warn">sem demanda</span>` : ""),
+          a.justificativa_bloqueio ? "Bloqueio: " + esc(a.justificativa_bloqueio) : "",
+          a.responsavel ? "Responsável: " + esc(a.responsavel) : "",
+          a.observacao ? "Obs.: " + esc(a.observacao) : "",
+          a.atualizado_por ? `<span class="cel-sub">${esc(primeiroNome(a.atualizado_por))} · ${esc(fmtDataHora(a.atualizado_em))}</span>` : ""
+        ].filter(Boolean).join("<br>");
+        return `<tr class="pt-item">
+          <td class="nw">item ${esc(it.item)}${it.presente ? "" : `<div class="cel-sub">saiu em ${esc(fmtDataHora(it.sumiu_em))}</div>`}</td>
+          <td class="cel-texto">${esc(it.produto || "—")}<div class="cel-sub">estoque 01: ${ptNum(it.est_eq01)} · 98: ${ptNum(it.est_eq98)} · BB01: ${ptNum(it.est_bb01)}</div></td>
+          <td class="cel-sub">${esc(it.transporte || "—")}${it.tipo_op ? "<br>" + esc(it.tipo_op) : ""}</td>
+          <td class="num">${ptNum(it.qt_liberada)}</td>
+          <td>${esc(it.status_origem || "—")}${it.problemas && it.problemas.length ? `<div><span class="badge warn" title="${esc(it.problemas.join(" | "))}">valor inválido</span></div><div class="cel-sub">${it.problemas.map(esc).join("<br>")}</div>` : ""}</td>
+          <td class="nw cel-sub">entrega ${esc(ptData(it.data_entrega))}<br>lib. fin. ${esc(ptData(it.dt_lib_fin || it.data_lib_financeiro))}${it.hr_lib_fin ? " " + esc(it.hr_lib_fin) : ""}<br>lib. est. ${esc(ptData(it.dt_lib_est))}${it.hr_lib_est ? " " + esc(it.hr_lib_est) : ""}</td>
+          <td class="cel-texto">${acomp || `<span class="cel-sub">—</span>`}${pode ? `<div style="margin-top:4px;"><button class="btn-acao" type="button" data-pt-editar="${esc(it.chave)}">Editar</button></div>` : ""}</td>
+        </tr>`;
+      }).join("");
+    }
+    return h;
+  }).join("");
+}
+document.getElementById("tblProtheus").addEventListener("click", e=>{
+  const ed = e.target.closest("[data-pt-editar]");
+  if(ed){ ptEditar(ed.getAttribute("data-pt-editar")); return; }
+  const g = e.target.closest(".pt-grupo");
+  if(!g) return;
+  const k = g.getAttribute("data-pt-g");
+  if(ptAbertos.has(k)) ptAbertos.delete(k); else ptAbertos.add(k);
+  ptPintar();
+});
+["ptBusca"].forEach(id=> document.getElementById(id).addEventListener("input", ptPintar));
+["ptStatus", "ptTransp", "ptSemDemanda"].forEach(id=> document.getElementById(id).addEventListener("change", ptPintar));
+document.getElementById("ptSaidos").addEventListener("change", ()=>{ ptLidoEm = 0; ptLer(); });
+
+async function ptEditar(chave){
+  if(!podeAcompanharPedidos()) return;
+  const it = ptItens.find(x=> x.chave === chave);
+  if(!it) return;
+  const a = ptAcomp.get(chave) || {};
+  const lim = isoLocal(new Date(Date.now() - 60*864e5));
+  const dems = (state.demandasLog || []).filter(d=> d.data >= lim)
+    .sort((x, y)=> y.data.localeCompare(x.data) || String(y.inicio || "").localeCompare(String(x.inicio || "")));
+  const opDem = [{ v:"", t:"— sem demanda vinculada —" }].concat(dems.map(d=> ({ v:d.id,
+    t: formatarDataBr(d.data) + " · " + primeiroNome(d.colaborador) + " · " + d.demanda + " (" + d.status + ")" })));
+  if(a.demanda_id && !dems.some(d=> d.id === a.demanda_id)) opDem.push({ v:a.demanda_id, t:"(vinculada antes) " + a.demanda_id });
+  const opResp = [{ v:"", t:"—" }].concat(nomesEquipeCompleta().map(n=> ({ v:n, t:n })));
+  if(a.responsavel && !opResp.some(o=> o.v === a.responsavel)) opResp.push({ v:a.responsavel, t:a.responsavel });
+  const v = await uiPerguntar({
+    titulo:"Acompanhamento · pedido " + it.pedido + ", item " + it.item,
+    texto:(it.produto || "") + (it.cliente ? "\n" + it.cliente : "") + "\nStatus na planilha: " + (it.status_origem || "—"),
+    campos:[
+      { id:"demanda_id", tipo:"select", rotulo:"Demanda vinculada", opcoes:opDem, valor:a.demanda_id || "",
+        ajuda:"Quando a demanda for concluída, quem acompanha os pedidos trancados é avisado." },
+      { id:"justificativa_bloqueio", tipo:"textarea", rotulo:"Justificativa do bloqueio", valor:a.justificativa_bloqueio || "", max:500 },
+      { id:"responsavel", tipo:"select", rotulo:"Responsável", opcoes:opResp, valor:a.responsavel || "" },
+      { id:"observacao", tipo:"textarea", rotulo:"Observação", valor:a.observacao || "", max:500 }
+    ],
+    ok:"Salvar",
+    acao: async v=>{
+      const { error } = await authSb.rpc("painel_pedido_acomp_salvar", { p_chave:chave, p_campos:v });
+      if(error) return erroTexto(error);
+    }
+  });
+  if(v){ ptLidoEm = 0; ptLer(); }
+}
+document.getElementById("btnPtVerificar").addEventListener("click", async ()=>{
+  if(!ehLider()) return;
+  const b = document.getElementById("btnPtVerificar"), msg = document.getElementById("ptMsg");
+  b.disabled = true; delete msg.dataset.erro;
+  msg.textContent = "Lendo a planilha…"; msg.style.color = "var(--text-muted)";
+  try{
+    const { data, error } = await authSb.rpc("painel_pedidos_verificar");
+    if(error){ msg.textContent = erroTexto(error); msg.style.color = "var(--bad)"; }
+    else if(!data || data.ok === false){ msg.textContent = "A planilha não respondeu: " + ((data && data.erro) || "erro desconhecido"); msg.style.color = "var(--bad)"; }
+    else {
+      msg.textContent = "Pronto: " + (data.linhas || 0) + " linhas, " + (data.novos || 0) + " novas, " + (data.alterados || 0)
+        + " alteradas, " + (data.sumidos || 0) + " saíram.";
+      msg.style.color = "var(--good)";
+    }
+  }catch(x){ msg.textContent = erroTexto(x); msg.style.color = "var(--bad)"; }
+  b.disabled = false;
+  ptLidoEm = 0;
+  ptLer();
+});
+
+
+/* ============================================================
    INIT
 ============================================================ */
 function renderAll(){
@@ -4988,6 +6485,7 @@ function renderAll(){
   renderIdentidade();
   renderPresenca();
   renderLogs();
+  renderExtrasPainel();
 }
 
 document.getElementById("btnNuvemAgora").addEventListener("click", async ()=>{
@@ -5014,7 +6512,7 @@ document.getElementById("logFiltroAcao").addEventListener("change", renderLogs);
 /* clicar na bolinha leva para a lista inteira */
 document.getElementById("presencaSelo").addEventListener("click", ()=>{
   const aba = document.querySelector('nav.tabs button[data-view="logs"]');
-  if(aba) aba.click();
+  if(aba && ehLider()) aba.click();
 });
 
 document.getElementById("fData").valueAsDate = new Date();
@@ -5024,8 +6522,9 @@ document.getElementById("jData").valueAsDate = new Date();
 document.getElementById("climaData").valueAsDate = new Date();
 document.getElementById("obsData").valueAsDate = new Date();
 prepararNotas();
-renderAll();
-nuvemIniciar();
+/* um erro de desenho (ex.: CDN do gráfico fora) não pode impedir o login */
+try{ renderAll(); }catch(e){ console.error("[render]", e); }
+authIniciar();
 </script>
 </body>
 </html>

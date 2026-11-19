@@ -245,12 +245,42 @@ Tipografia: Manrope nos títulos e botões, Inter no texto, IBM Plex Mono nos n�
 `--f-num` no `:root`). Plex Mono vai até 600: peso acima disso o navegador inventaria um negrito falso, por isso
 `font-synthesis-weight:none` no `body`. Botões e campos herdam a fonte da página.
 
+## Login, perfis e o que o banco segura
+
+Desde 19/11/2026 cada pessoa entra com o próprio e-mail e senha (Supabase Auth, o mesmo projeto do
+abastecimento: quem já tinha conta lá entra com a mesma senha). O perfil mora em `painel_usuario`
+(`lider` ou `auxiliar`). Só a líder vê Lançamentos, Configurações, Usuários e Logs e grava o estado direto;
+o auxiliar grava pelas funções do `db/10_` (`painel_demanda_registrar`, `painel_demanda_concluir`,
+`painel_ajuste_solicitar`), que conferem dono, data e encerramento no servidor. O `db/12_` tira o acesso
+de quem não entrou (anon).
+
+- **Atrasada:** o `pg_cron` roda `painel_marcar_atrasadas()` a cada 10 min. Em andamento que passa do
+  encerramento (Configurações, padrão 18:18, horário de Brasília) + 15 min vira Atrasada e não soma hora.
+  Só a líder regulariza, com justificativa; o antes e o depois ficam em `regularizado` e o atraso nunca some.
+- **Previsto x real:** `previsto` é a hora prevista; `fim` é só o término real. Aviso 6 min antes do previsto,
+  sem bloquear nada.
+- **Demanda finalizada é travada:** o auxiliar pede ajuste (`painel_ajuste`), a líder aprova ou recusa.
+- **Sino:** `painel_notificacao`, uma linha por destinatário, chave única contra repetição. O resumo diário
+  da líder usa a chave `desempenho:<dia>`, então sai uma vez por dia.
+- **Dispensas:** `state.dispensas` só mexem no resumo diário; os cálculos do Desempenho ficam como eram.
+
+## Pedidos do Protheus
+
+O banco baixa a aba "RELATÓRIO 0101" sozinho (`pg_cron`, minuto 20 de cada hora) e compara item a item:
+nada é apagado, item que some ganha `sumiu_em`. O que a equipe escreve (demanda vinculada, responsável,
+justificativa do bloqueio) fica em `painel_pedido_acomp`, separado, e sobrevive a qualquer sincronização.
+O endereço da planilha **não fica no repositório**: está em `painel_pedido_config.url_planilha`, gravado à mão.
+O vínculo pedido ↔ demanda é manual: a planilha não tem chave que bata com as demandas.
+
 ## Estrutura
 
 ```
 index.html                      o painel inteiro (supabase-js embutido, sem CDN)
 db/painel_producao.sql          tabela, histórico, gatilho, RLS e realtime
 db/painel_producao_log.sql      log de atividade e presença (append-only)
+db/10_usuarios_permissoes.sql   perfis, funções do auxiliar, atrasadas, ajustes, notificações
+db/11_pedidos_protheus.sql      sincronização da planilha do Protheus
+db/12_bloqueio_anon.sql         fecha a porta para quem não entrou (rodar depois do site no ar)
 tools/teste-sincronizacao.js    prova da fusão, extraída do próprio index.html
 ```
 
