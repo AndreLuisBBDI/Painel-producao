@@ -287,6 +287,26 @@ td .cel-sub.nw,.cel-sub.nw{white-space:nowrap;}
   nav.tabs{padding:0 8px;}
   main{padding:22px 16px 60px;}
 }
+/* ---- acabamento visual (19/11/2026) ---- */
+html{scrollbar-gutter:stable;}
+nav.tabs{scrollbar-width:thin;scrollbar-color:var(--border) transparent;}
+@media(max-width:1100px){nav.tabs button{padding:13px 12px;}}
+.form-grid.grid-4{grid-template-columns:repeat(4,minmax(0,1fr));}
+.form-grid.grid-2{grid-template-columns:repeat(2,minmax(0,1fr));}
+@media(max-width:860px){
+  .form-grid.grid-4{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .form-grid.grid-4 .linha-cheia{grid-column:1/-1;}
+}
+@media(max-width:520px){.form-grid.grid-4,.form-grid.grid-2{grid-template-columns:1fr;}}
+#nuvemSelo:empty{display:none!important;}
+@media(max-width:1150px){#view-usuarios .acoes{flex-wrap:wrap;}}
+.people-grid{grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));}
+.person-card .badge{padding:3px 8px;}
+@media(max-width:600px){.person-card{padding:14px;}}
+@media(max-width:600px){
+  .month-select{gap:6px;}
+  .month-select .btn-sm{padding-left:9px;padding-right:9px;}
+}
 /* ---- login, permissões, avisos e notificações (19/11/2026) ---- */
 body:not(.logado) .topbar, body:not(.logado) main{display:none;}
 body.papel-auxiliar .so-lider, body.papel-auxiliar .del-btn{display:none!important;}
@@ -490,10 +510,10 @@ body.papel-auxiliar #tblGrupoMeta input{pointer-events:none;background:transpare
 
     <h2 class="section-title">Novo lançamento manual</h2>
     <div class="form-card">
-      <div class="form-grid">
+      <div class="form-grid grid-4">
         <div class="field"><label>Data</label><input type="date" id="fData"></div>
         <div class="field"><label>Grupo</label><select id="fGrupo"></select></div>
-        <div class="field"><label>Colaborador</label><input type="text" id="fColab" placeholder="Nome"></div>
+        <div class="field linha-cheia"><label>Colaborador</label><input type="text" id="fColab" placeholder="Nome"></div>
         <div class="field"><label>Pedido / Cliente</label><input type="text" id="fPedido" placeholder="Ex: Pedido 1042"></div>
         <div class="field"><label>Qtd. peças</label><input type="number" id="fQtd" min="0" placeholder="0"></div>
         <div class="field"><label>Hora início</label><input type="time" id="fInicio"></div>
@@ -520,14 +540,14 @@ body.papel-auxiliar #tblGrupoMeta input{pointer-events:none;background:transpare
     <h2 class="section-title so-lider">Registrar atendimento do dia</h2>
     <p class="note so-lider" data-resumo="Registre o ciclo de cada dia de pedidos para medir o prazo real de entrega.">Registre o ciclo completo de um dia de atendimento: quando os pedidos chegaram, quando o relatório foi liberado, e quando produção + separação terminaram. Isso mede o prazo real de entrega — diferente da aba Lançamentos, que mede peças por colaborador.</p>
     <div class="form-card so-lider">
-      <div class="form-grid">
+      <div class="form-grid grid-4">
         <div class="field"><label>Data</label><input type="date" id="pData"></div>
         <div class="field"><label>Hora que os pedidos caíram</label><input type="time" id="pChegada"></div>
         <div class="field"><label>Hora de liberação do relatório</label><input type="time" id="pLiberacao"></div>
         <div class="field"><label>Hora de finalização (produção + separação)</label><input type="time" id="pFinalizacao"></div>
         <div class="field"><label>Peças produzidas no total</label><input type="number" id="pProduzidas" min="0" placeholder="0"></div>
         <div class="field"><label>Peças separadas pelo estoque</label><input type="number" id="pSeparadas" min="0" placeholder="0"></div>
-        <div class="field"><label>Nº de colaboradores envolvidos</label><input type="number" id="pNumColab" min="1" placeholder="Ex: 4"></div>
+        <div class="field linha-cheia"><label>Nº de colaboradores envolvidos</label><input type="number" id="pNumColab" min="1" placeholder="Ex: 4"></div>
       </div>
 
       <div style="margin-top:16px;">
@@ -847,12 +867,13 @@ body.papel-auxiliar #tblGrupoMeta input{pointer-events:none;background:transpare
     <h2 class="section-title">Configurações gerais de produção</h2>
     <p class="note" data-resumo="Valem para todos os meses; os demais grupos ganham meta equivalente.">Essas valem para todos os meses. Para Teclados, Telas e Diversos, que têm peso/tempo diferente, o sistema calcula uma meta diária de grupo equivalente automaticamente, usando o "Tempo padrão" de cada grupo (tabela acima).</p>
     <div class="form-card">
-      <div class="form-grid">
+      <div class="form-grid grid-4">
         <div class="field"><label>Meta diária dos grupos-base (un/dia)</label><input type="number" id="metaBaseUnidades" min="0"></div>
         <div class="field"><label>Mínimo de horas trabalhadas por dia</label><input type="number" id="metaHorasMinDia" min="0" step="0.5"></div>
-        <div class="field"><label>Jornada de trabalho real (h/dia) — acima disso, avisa pra conferir</label><input type="number" id="horasMaxDiaInput" min="0" step="0.1"></div>
-        <div class="field"><label>Encerramento do expediente (horário de Brasília) — demanda em andamento vira atrasada 15 min depois</label><input type="time" id="horaEncerramentoInput"></div>
+        <div class="field"><label>Jornada de trabalho real (h/dia)</label><input type="number" id="horasMaxDiaInput" min="0" step="0.1"></div>
+        <div class="field"><label>Encerramento do expediente (Brasília)</label><input type="time" id="horaEncerramentoInput"></div>
       </div>
+      <p class="note" style="margin:10px 0 0;">Acima da jornada real, o painel avisa para conferir o dia. Demanda ainda em andamento vira atrasada 15 min depois do encerramento.</p>
       <button class="btn secondary btn-sm" id="btnSaveMetasProducao" style="margin-top:14px;">Salvar configurações gerais</button>
     </div>
 
@@ -902,7 +923,7 @@ body.papel-auxiliar #tblGrupoMeta input{pointer-events:none;background:transpare
       <div>
         <h2 class="section-title">Capacidade da equipe</h2>
         <div class="form-card">
-          <div class="form-grid">
+          <div class="form-grid grid-2">
             <div class="field"><label>Nº de colaboradores</label><input type="number" id="cNumPessoas" min="0"></div>
             <div class="field"><label>Horas/dia</label><input type="number" id="cHoras" min="0" step="0.5"></div>
             <div class="field"><label>Dias úteis/mês</label><input type="number" id="cDias" min="0"></div>
@@ -994,7 +1015,7 @@ body.papel-auxiliar #tblGrupoMeta input{pointer-events:none;background:transpare
     </div>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Pedido</th><th>Cliente / produto</th><th class="num">Itens</th><th class="num">Qt. liberada</th><th>Status</th><th>Entrega / liberação</th><th>Acompanhamento</th></tr></thead>
+        <thead><tr><th>Pedido</th><th>Cliente / produto</th><th class="num">Itens / transporte</th><th class="num">Qt. liberada</th><th>Status</th><th>Entrega / liberação</th><th>Acompanhamento</th></tr></thead>
         <tbody id="tblProtheus"></tbody>
       </table>
     </div>
@@ -2667,7 +2688,7 @@ function renderDashboard(){
   if(chartDiario) chartDiario.destroy();
   chartDiario = new Chart(document.getElementById("chartDiario"), {
     type:"line",
-    data:{ labels: labelsDia, datasets:[{ label:"Peças", data:dataDia, borderColor:"#1d3557", backgroundColor:"rgba(29,53,87,.10)", fill:true, tension:.3, pointRadius:3 }]},
+    data:{ labels: labelsDia, datasets:[{ label:"Peças", data:dataDia, borderColor:corDoTema("--navy"), backgroundColor:comAlfa(corDoTema("--navy"),.12), fill:true, tension:.3, cubicInterpolationMode:"monotone", pointRadius:3 }]},
     options: chartOpts()
   });
 
@@ -2676,7 +2697,7 @@ function renderDashboard(){
   if(chartGrupo) chartGrupo.destroy();
   chartGrupo = new Chart(document.getElementById("chartGrupo"), {
     type:"bar",
-    data:{ labels: state.grupos.map(g=>g.nome), datasets:[{ label:"Peças", data:porGrupo, backgroundColor:["#1d3557","#0f766e","#a9720c","#9f1239","#64748b"] }]},
+    data:{ labels: state.grupos.map(g=>g.nome), datasets:[{ label:"Peças", data:porGrupo, backgroundColor: state.grupos.map(g=>corGrupo(g.nome)) }]},
     options: chartOpts()
   });
 
@@ -2920,7 +2941,7 @@ function renderCapacidadeMeta(doTime, pessoasMeta, produzido, meta, pr){
   grid.innerHTML = `
     <div class="kpi-card ${cls}"><div class="label">Capacidade x meta</div><div class="value texto">${veredito}</div><div class="sub">${detalhe}</div></div>
     <div class="kpi-card"><div class="label">Capacidade real por dia</div><div class="value">${fmt(capReal)}</div><div class="sub">peças/dia útil, no ritmo deste mês de ${esc(pessoasMeta.join(", "))}${pelaMeta.length ? `. ${esc(pelaMeta.join(", "))} pela meta diária (sem produção no mês)` : ""}</div></div>
-    <div class="kpi-card"><div class="label">Teto pela configuração</div><div class="value">${capTeto > 0 ? fmt(capTeto) : "—"}</div><div class="sub">peças/dia: ${nP} pessoa(s) × ${hD}h × ${ef}%, a ${minPorPeca.toFixed(2)} min/peça (mistura de produtos do mês)</div></div>
+    <div class="kpi-card"><div class="label">Teto pela configuração</div><div class="value">${capTeto > 0 ? fmt(capTeto) : "—"}</div><div class="sub">peças/dia: ${nP} pessoa(s) × ${hD}h × ${ef}%, a ${dec(minPorPeca, 2)} min/peça (mistura de produtos do mês)</div></div>
     <div class="kpi-card ${projecao >= meta ? "good" : "bad"}"><div class="label">Projeção de fechamento</div><div class="value">${fmt(projecao)}</div><div class="sub">${(projecao/meta*100).toFixed(0)}% da meta${pr.restantes > 0 ? `, se a capacidade real se mantiver nos ${pr.restantes} dia(s) úteis restantes` : ", mês encerrado"}</div></div>`;
 }
 
@@ -2952,7 +2973,7 @@ function textoModelos(m){
 function jsArg(v){ return esc(JSON.stringify(String(v))); }
 
 function textoDemandasDia(lista){
-  return lista.map(x=> esc(x.demanda) + " " + (x.minutos/60).toFixed(1) + "h"
+  return lista.map(x=> esc(x.demanda) + " " + dec((x.minutos/60), 1) + "h"
     + (x.status && x.status !== "Concluída" ? " (" + esc(String(x.status).toLowerCase()) + ")" : "")).join(" · ");
 }
 function celulaDemandasDia(dems, data){
@@ -2960,9 +2981,17 @@ function celulaDemandasDia(dems, data){
   if(!doDia.length) return "—";
   const lista = doDia.map(x=>({ demanda:x.demanda, minutos:minutosDemanda(x), status:x.status }));
   const h = lista.reduce((s,x)=>s+x.minutos,0)/60;
-  return `${h.toFixed(1)}<div class="cel-sub">${textoDemandasDia(lista)}</div>`;
+  return `${dec(h, 1)}<div class="cel-sub">${textoDemandasDia(lista)}</div>`;
 }
 
+/* número com vírgula decimal (pt-BR), só para exibição */
+function dec(n, casas){ return Number(n || 0).toLocaleString("pt-BR", { minimumFractionDigits: casas, maximumFractionDigits: casas }); }
+function comAlfa(hex, a){
+  const m = /^#?([0-9a-f]{6})$/i.exec((hex || "").trim());
+  if(!m) return hex;
+  const n = parseInt(m[1], 16);
+  return "rgba(" + (n >> 16) + "," + ((n >> 8) & 255) + "," + (n & 255) + "," + a + ")";
+}
 function corDoTema(varName){
   return getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
 }
@@ -2984,16 +3013,18 @@ const PESSOA_CORES = { danielly:"#1d3557", samira:"#0f766e", arthur:"#9f1239", f
   pedro:"#2563eb", vinicius:"#65a30d" };
 /* quem não está na lista ganha uma cor fixa pelo nome, em vez de todos no mesmo cinza */
 const PESSOA_CORES_EXTRA = ["#ea580c","#7c2d12","#0d9488","#c026d3","#4f46e5","#b91c1c","#4d7c0f","#0369a1"];
+/* o azul-marinho fixo some no fundo escuro: troca pelo --navy do tema */
+function corNoTema(c){ return c === "#1d3557" ? (corDoTema("--navy") || c) : c; }
 function corPessoa(nome){
   const key = (nome||"").trim().split(" ")[0].toLowerCase();
-  if(PESSOA_CORES[key]) return PESSOA_CORES[key];
+  if(PESSOA_CORES[key]) return corNoTema(PESSOA_CORES[key]);
   if(!key) return "#68718a";
   let h = 0;
   for(const ch of key) h = (h*31 + ch.charCodeAt(0)) >>> 0;
   return PESSOA_CORES_EXTRA[h % PESSOA_CORES_EXTRA.length];
 }
 const GRUPO_CORES = { Baterias:"#1d3557", Teclados:"#0f766e", Fontes:"#a9720c", Telas:"#9f1239", Diversos:"#64748b" };
-function corGrupo(nome){ return GRUPO_CORES[nome] || "#68718a"; }
+function corGrupo(nome){ return corNoTema(GRUPO_CORES[nome] || "#68718a"); }
 
 function renderChartDiarioColab(entradas){
   const visao = document.getElementById("selVisaoDiaria").value || "__todos__";
@@ -3006,7 +3037,7 @@ function renderChartDiarioColab(entradas){
     datasets = state.equipeProducao.map(nome=>({
       label: nome,
       data: dias.map(d=> entradas.filter(l=>l.colaborador===nome && l.data===d).reduce((s,l)=>s+Number(l.qtd||0),0)),
-      borderColor: corPessoa(nome), backgroundColor: corPessoa(nome), fill:false, tension:.25, pointRadius:3
+      borderColor: corPessoa(nome), backgroundColor: corPessoa(nome), fill:false, tension:.25, cubicInterpolationMode:"monotone", pointRadius:3
     }));
     totalPorDia = dias.map(d=> entradas.filter(l=>l.data===d).reduce((s,l)=>s+Number(l.qtd||0),0));
   } else {
@@ -3015,7 +3046,7 @@ function renderChartDiarioColab(entradas){
     datasets = state.grupos.map(g=>({
       label: g.nome,
       data: dias.map(d=> doPessoa.filter(l=>l.grupo===g.nome && l.data===d).reduce((s,l)=>s+Number(l.qtd||0),0)),
-      borderColor: corGrupo(g.nome), backgroundColor: corGrupo(g.nome), fill:false, tension:.25, pointRadius:3
+      borderColor: corGrupo(g.nome), backgroundColor: corGrupo(g.nome), fill:false, tension:.25, cubicInterpolationMode:"monotone", pointRadius:3
     }));
     totalPorDia = dias.map(d=> doPessoa.filter(l=>l.data===d).reduce((s,l)=>s+Number(l.qtd||0),0));
   }
@@ -3116,7 +3147,7 @@ function renderLancamentos(){
       <td class="cel-texto">${l.pedido||"—"}</td>
       <td class="num">${Number(l.qtd).toLocaleString("pt-BR")}</td>
       <td class="num">${mins}</td>
-      <td class="num">${ppm.toFixed(2)}</td>
+      <td class="num">${dec(ppm, 2)}</td>
       <td><button class="del-btn" onclick="removerLancamento('${l.id}')">Excluir</button></td>
     </tr>`;
   }).join("");
@@ -3330,7 +3361,7 @@ function renderPedidos(){
 
   const kpiC = document.getElementById("kpiContratacaoReal");
   kpiC.innerHTML = `
-    <div class="kpi-card"><div class="label">Ritmo real por pessoa</div><div class="value">${ritmoPorPessoaMedio.toFixed(1)}</div><div class="sub">peças/hora/pessoa, medido</div></div>
+    <div class="kpi-card"><div class="label">Ritmo real por pessoa</div><div class="value">${dec(ritmoPorPessoaMedio, 1)}</div><div class="sub">peças/hora/pessoa, medido</div></div>
     <div class="kpi-card"><div class="label">Capacidade mensal da equipe atual</div><div class="value">${Math.round(capacidadeAtualPecasMes).toLocaleString("pt-BR")}</div><div class="sub">peças/mês, no ritmo real</div></div>
     <div class="kpi-card"><div class="label">Demanda mensal necessária</div><div class="value">${Math.round(demandaMensal).toLocaleString("pt-BR")}</div><div class="sub">soma das vendas médias (Configurações)</div></div>
     <div class="kpi-card ${pessoasNecessarias>0?'bad':'good'}"><div class="label">Contratações recomendadas</div><div class="value">${pessoasNecessarias}</div><div class="sub">pessoas, no ritmo real medido</div></div>
@@ -3467,7 +3498,7 @@ function renderDemandas(){
     const selo = !pessoa ? ` <span class="badge warn">sem cadastro</span>` : (pessoaAtiva(pessoa) ? "" : ` <span class="badge neutro">inativo</span>`);
     return `<tr>
       <td class="cel-nome">${esc(nome)}${selo}</td>
-      <td class="num">${horas.toFixed(1)}</td>
+      <td class="num">${dec(horas, 1)}</td>
       <td class="num">${concluidas}</td>
       <td class="num">${atrasadas}</td>
       <td class="num">${andamento}</td>
@@ -3490,7 +3521,7 @@ function renderDemandas(){
     tblTempo.innerHTML = `<tr><td colspan="4"><div class="empty"><div class="display">Sem registros no mês</div>Use o formulário acima para começar.</div></td></tr>`;
   } else {
     tblTempo.innerHTML = linhasTempo.map(l=>`
-      <tr><td class="cel-nome">${esc(l.colaborador)}</td><td class="cel-texto">${esc(l.demanda)}</td><td class="num">${(l.minutos/60).toFixed(1)}</td><td class="num">${l.registros}</td></tr>
+      <tr><td class="cel-nome">${esc(l.colaborador)}</td><td class="cel-texto">${esc(l.demanda)}</td><td class="num">${dec((l.minutos/60), 1)}</td><td class="num">${l.registros}</td></tr>
     `).join("");
   }
 
@@ -3564,9 +3595,9 @@ function renderTabelaHorasDia(idTabela, linhas, meta){
     return `<tr>
       <td class="nw">${formatarDataBr(l.data)}</td>
       <td>${esc(l.nome)}</td>
-      <td class="num">${l.horasProducao.toFixed(1)}</td>
-      <td class="num">${l.horasDemandas.toFixed(1)}${l.demandas.length ? `<div class="cel-sub cel-dem-dia">${textoDemandasDia(l.demandas)}</div>` : ""}</td>
-      <td class="num" style="font-weight:600;">${l.horas.toFixed(1)}</td>
+      <td class="num">${dec(l.horasProducao, 1)}</td>
+      <td class="num">${dec(l.horasDemandas, 1)}${l.demandas.length ? `<div class="cel-sub cel-dem-dia">${textoDemandasDia(l.demandas)}</div>` : ""}</td>
+      <td class="num" style="font-weight:600;">${dec(l.horas, 1)}</td>
       <td>${dentro===null ? "—" : (dentro ? `<span class="badge good">Ok</span>` : `<span class="badge bad">Abaixo de ${meta}h</span>`)}</td>
     </tr>`;
   }).join("");
@@ -3614,7 +3645,7 @@ function renderDestaqueMes(entradas){
   }
   if(porPeso.length>0){
     const [nome,d] = porPeso[0];
-    html += `<div class="kpi-card good"><div class="label">🏆 Mais pontos (peso produzido)</div><div class="value texto">${esc(nome)}</div><div class="sub">${d.peso.toFixed(1)} pontos no mês</div></div>`;
+    html += `<div class="kpi-card good"><div class="label">🏆 Mais pontos (peso produzido)</div><div class="value texto">${esc(nome)}</div><div class="sub">${dec(d.peso, 1)} pontos no mês</div></div>`;
   }
   if(html===""){
     html = `<div class="kpi-card"><div class="label">Sem dados suficientes ainda</div><div class="sub">Lance ou importe produção de ${pessoas.join(", ")} para ver o destaque.</div></div>`;
@@ -3644,9 +3675,9 @@ function renderComparativoHoras(){
     const media = d.dias>0 ? d.totalHoras/d.dias : 0;
     return `<tr>
       <td>${nome}</td>
-      <td class="num">${d.totalHoras.toFixed(1)}<div class="cel-sub nw">${d.horasProducao.toFixed(1)} produção (equiv.)<br>${d.horasDemandas.toFixed(1)} demandas (registradas)</div></td>
+      <td class="num">${dec(d.totalHoras, 1)}<div class="cel-sub nw">${dec(d.horasProducao, 1)} produção (equiv.)<br>${dec(d.horasDemandas, 1)} demandas (registradas)</div></td>
       <td class="num">${d.dias}</td>
-      <td class="num">${media.toFixed(1)}</td>
+      <td class="num">${dec(media, 1)}</td>
       <td class="num">${d.diasNaMeta} / ${d.dias}</td>
     </tr>`;
   }).join("");
@@ -3745,11 +3776,11 @@ function renderTodasDemandas(entradas){
       <td class="cel-nome">${esc(nomeCadastro(d.colaborador))}</td>
       <td class="cel-texto">${esc(d.demanda)}${d.motivo ? `<div class="cel-sub">${esc(d.motivo)}</div>` : ""}</td>
       <td class="num">${esc(d.inicio||"—")} – ${esc(d.fim||"…")}${!d.fim && previstoDe(d) ? `<div class="cel-sub">prev. ${esc(previstoDe(d))}</div>` : ""}</td>
-      <td class="num">${(minutosDemanda(d)/60).toFixed(1)}</td>
+      <td class="num">${dec((minutosDemanda(d)/60), 1)}</td>
       <td>${badgeStatusDemanda(d.status)}</td>
       <td>${acoesDemanda(d)}</td>
     </tr>`;
-  }).join("") + `<tr><td colspan="4" style="color:var(--text-muted);">${lista.length} registro(s)</td><td class="num" style="font-weight:600;">${(totalMin/60).toFixed(1)}</td><td colspan="2"></td></tr>`;
+  }).join("") + `<tr><td colspan="4" style="color:var(--text-muted);">${lista.length} registro(s)</td><td class="num" style="font-weight:600;">${dec((totalMin/60), 1)}</td><td colspan="2"></td></tr>`;
 }
 
 function linhaEdicaoDemanda(d){
@@ -4630,7 +4661,7 @@ function renderMetaDiariaHoras(entradasEquipe){
       return `<tr>
         <td class="nw">${formatarDataBr(d.data)}</td>
         <td class="num">${d.pecas.toLocaleString("pt-BR")}</td>
-        <td class="num">${horas.toFixed(1)}</td>
+        <td class="num">${dec(horas, 1)}</td>
         <td class="num">${celulaDemandasDia(demsPessoa, d.data)}</td>
         <td>${statusHtml}${avisoHtml}${motivoHtml}</td>
       </tr>`;
@@ -4828,7 +4859,7 @@ function renderResumoIndividual(entradas){
 
   const celDia = (d, dems, comDemandas)=>{
     if(!d) return "—";
-    let s = `<strong class="nw">${formatarDataCurta(d.data)}</strong><div class="cel-sub nw">${d.pecas.toLocaleString("pt-BR")} ${d.pecas === 1 ? "peça" : "peças"} · ${d.pontos > 0 ? d.pontos.toFixed(1) + " pts" : (d.minutos/60).toFixed(1) + " h equiv."}</div>`;
+    let s = `<strong class="nw">${formatarDataCurta(d.data)}</strong><div class="cel-sub nw">${d.pecas.toLocaleString("pt-BR")} ${d.pecas === 1 ? "peça" : "peças"} · ${d.pontos > 0 ? dec(d.pontos, 1) + " pts" : dec((d.minutos/60), 1) + " h equiv."}</div>`;
     if(comDemandas){
       const doDia = dems.filter(x=>x.data===d.data);
       if(doDia.length) s += `<div class="cel-sub" style="min-width:150px;">demandas: ${textoDemandasDia(doDia.map(x=>({ demanda:x.demanda, minutos:minutosDemanda(x), status:x.status })))}</div>`;
@@ -4841,9 +4872,9 @@ function renderResumoIndividual(entradas){
     return `<tr>
       <td class="nw"><span class="dot-p" style="background:${corPessoa(r.nome)}"></span><strong>${esc(r.nome)}</strong></td>
       <td class="num">${r.pecas.toLocaleString("pt-BR")}</td>
-      <td class="num">${r.pontos > 0 ? r.pontos.toFixed(1) : "—"}</td>
+      <td class="num">${r.pontos > 0 ? dec(r.pontos, 1) : "—"}</td>
       <td class="num" title="${esc(r.modelos.dica)}">${r.modelos.txt}</td>
-      <td class="num">${(r.horasProd + r.horasDem).toFixed(1)}<div class="cel-sub nw">${r.horasProd.toFixed(1)} prod. equiv.<br>${r.horasDem.toFixed(1)} demandas</div></td>
+      <td class="num">${dec((r.horasProd + r.horasDem), 1)}<div class="cel-sub nw">${dec(r.horasProd, 1)} prod. equiv.<br>${dec(r.horasDem, 1)} demandas</div></td>
       <td class="num">${r.nDias ? Math.round(r.pecas/r.nDias).toLocaleString("pt-BR") : "—"}<div class="cel-sub nw">peças, ${r.nDias} dia(s)</div></td>
       <td>${metaTxt}</td>
       <td>${celDia(r.melhor, r.dems, false)}</td>
@@ -4954,9 +4985,9 @@ function renderDesempenho(){
   tblPeso.innerHTML = linhasPeso.map(l=>`
     <tr>
       <td>${l.nome}</td>
-      <td class="num">${l.peso.toFixed(2)}</td>
+      <td class="num">${dec(l.peso, 2)}</td>
       <td class="num">${l.dias}</td>
-      <td class="num">${(l.peso/Math.max(1,l.dias)).toFixed(3)}</td>
+      <td class="num">${dec((l.peso/Math.max(1,l.dias)), 3)}</td>
     </tr>
   `).join("");
 }
@@ -5119,8 +5150,8 @@ function renderGruposFinos(){
       <td class="num"><input type="number" value="${g.unidadesRef}" data-idx="${i}" data-field="unidadesRef" class="cfg-input-fino" style="text-align:right"></td>
       <td class="num"><input type="number" value="${g.minutosRef}" data-idx="${i}" data-field="minutosRef" class="cfg-input-fino" style="text-align:right"></td>
       <td class="num mono">${uh.toFixed(0)}</td>
-      <td class="num mono">${fator.toFixed(1)}</td>
-      <td class="num mono">${peso.toFixed(3)}</td>
+      <td class="num mono">${dec(fator, 1)}</td>
+      <td class="num mono">${dec(peso, 3)}</td>
       <td><button class="del-btn" onclick="removerGrupoFino(${i})">Excluir</button></td>
     </tr>`;
   }).join("");
@@ -6157,7 +6188,7 @@ function renderUsuarios(){
       <td>${u.papel === "lider" ? "Líder" : "Auxiliar"}</td>
       <td>${u.ativo ? `<span class="badge good">Ativo</span>` : `<span class="badge bad">Desativado</span>`}${u.trocar_senha ? `<div class="cel-sub">cria a senha no 1º acesso</div>` : ""}</td>
       <td class="nw">${u.ultimo_acesso ? esc(fmtDataHora(u.ultimo_acesso)) : `<span class="cel-sub">nunca entrou</span>`}</td>
-      <td><div class="acoes" style="flex-wrap:wrap;">
+      <td><div class="acoes">
         ${b("papel", u.papel === "lider" ? "Tornar auxiliar" : "Tornar líder")}
         ${b("ativo", u.ativo ? "Desativar" : "Reativar")}
         ${u.conta_do_painel ? b("senha", "Nova senha") : ""}
