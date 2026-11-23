@@ -257,8 +257,9 @@ de quem não entrou (anon).
 - **Atrasada:** o `pg_cron` roda `painel_marcar_atrasadas()` a cada 10 min. Em andamento que passa do
   encerramento (Configurações, padrão 18:18, horário de Brasília) + 15 min vira Atrasada e não soma hora.
   Só a líder regulariza, com justificativa; o antes e o depois ficam em `regularizado` e o atraso nunca some.
-- **Previsto x real:** `previsto` é a hora prevista; `fim` é só o término real. Aviso 6 min antes do previsto,
-  sem bloquear nada.
+- **Previsto x real:** `previsto` é a hora prevista; `fim` é só o término real. Alerta 6 min antes do previsto:
+  janela grande no centro com som curto (se o navegador deixar), fica até a pessoa clicar; dispensada,
+  não volta (`painelAlertaFim` no localStorage + chave única do sino).
 - **Demanda finalizada é travada:** o auxiliar pede ajuste (`painel_ajuste`), a líder aprova ou recusa.
 - **Sino:** `painel_notificacao`, uma linha por destinatário, chave única contra repetição. O resumo diário
   da líder usa a chave `desempenho:<dia>`, então sai uma vez por dia.

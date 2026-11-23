@@ -341,6 +341,39 @@ body.papel-auxiliar #tblGrupoMeta input{pointer-events:none;background:transpare
 .ui-toast{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--warn);border-radius:8px;padding:12px 14px;font-size:13px;color:var(--text);box-shadow:0 6px 20px rgba(0,0,0,.12);line-height:1.45;}
 .ui-toast strong{display:block;margin-bottom:3px;}
 .ui-toast .ui-toast-botoes{display:flex;gap:8px;margin-top:8px;}
+/* ---- alerta de finalização (23/11/2026) ---- */
+.alerta-fim-fundo{position:fixed;inset:0;z-index:1300;background:rgba(8,12,24,.62);display:flex;align-items:center;justify-content:center;padding:16px;animation:alertaFundo .2s ease-out;}
+.alerta-fim{--af-forte:#b45309;--af-borda:#f59e0b;--af-suave:#fef3c7;position:relative;width:100%;max-width:540px;max-height:calc(100vh - 32px);overflow:auto;box-sizing:border-box;background:var(--surface);color:var(--text);border:2px solid var(--af-borda);border-radius:16px;padding:32px 28px 24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.35);animation:alertaEntra .32s cubic-bezier(.2,.9,.3,1.2);}
+[data-theme="dark"] .alerta-fim{--af-forte:#fbbf24;--af-suave:rgba(245,158,11,.16);}
+.alerta-fim::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:linear-gradient(90deg,#fbbf24,#f97316);}
+.alerta-fim-icone{width:76px;height:76px;margin:0 auto 14px;border-radius:50%;background:var(--af-suave);color:var(--af-forte);display:flex;align-items:center;justify-content:center;animation:alertaPulso 1.8s ease-out infinite;}
+.alerta-fim-icone svg{width:42px;height:42px;}
+.alerta-fim-rotulo{font-family:var(--f-titulo);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--af-forte);}
+.alerta-fim h2{margin:6px 0 16px;font-family:var(--f-titulo);font-size:24px;line-height:1.25;color:var(--text);text-wrap:balance;}
+.alerta-fim-demanda{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;text-align:left;}
+.alerta-fim-demanda small,.alerta-fim-hora small{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px;}
+.alerta-fim-demanda strong{display:block;font-size:17px;line-height:1.35;color:var(--text);overflow-wrap:anywhere;}
+.alerta-fim-hora{margin-top:12px;background:var(--af-suave);border:1px solid var(--af-borda);border-radius:10px;padding:12px 14px;}
+.alerta-fim-hora b{display:block;font-family:var(--f-titulo);font-size:38px;line-height:1.1;color:var(--af-forte);font-variant-numeric:tabular-nums;}
+.alerta-fim-msg{margin:16px 0 0;font-size:15px;line-height:1.5;color:var(--text);text-wrap:balance;}
+.alerta-fim-botoes{display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap;}
+.alerta-fim-botoes .btn{margin-top:0;min-width:170px;padding:12px 22px;font-size:15px;}
+.alerta-fim-botoes .btn.alerta-fim-ir{background:#b45309;color:#fff;}
+.alerta-fim-botoes .btn:focus-visible{outline:3px solid var(--af-borda);outline-offset:2px;}
+.alerta-fim.chacoalha{animation:alertaChacoalha .4s ease-in-out;}
+@keyframes alertaFundo{from{opacity:0;}to{opacity:1;}}
+@keyframes alertaEntra{from{opacity:0;transform:scale(.9) translateY(10px);}to{opacity:1;transform:none;}}
+@keyframes alertaPulso{0%{box-shadow:0 0 0 0 rgba(245,158,11,.55);}70%{box-shadow:0 0 0 18px rgba(245,158,11,0);}100%{box-shadow:0 0 0 0 rgba(245,158,11,0);}}
+@keyframes alertaChacoalha{0%,100%{transform:none;}20%{transform:translateX(-8px);}40%{transform:translateX(7px);}60%{transform:translateX(-5px);}80%{transform:translateX(3px);}}
+@media(max-width:520px){
+  .alerta-fim{padding:28px 18px 18px;}
+  .alerta-fim h2{font-size:20px;}
+  .alerta-fim-icone{width:64px;height:64px;}
+  .alerta-fim-icone svg{width:36px;height:36px;}
+  .alerta-fim-hora b{font-size:32px;}
+  .alerta-fim-botoes .btn{flex:1 1 100%;min-width:0;}
+}
+@media(prefers-reduced-motion:reduce){.alerta-fim-fundo,.alerta-fim,.alerta-fim-icone,.alerta-fim.chacoalha{animation:none;}}
 .sino-wrap{position:relative;display:inline-flex;}
 #btnSino{margin-top:0;position:relative;}
 .sino-cont{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--bad);color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center;box-sizing:border-box;}
@@ -5957,7 +5990,144 @@ function sinoSeguir(link){
 }
 
 /* ------------------------------------------------------------
-   Aviso 6 minutos antes do término previsto (não bloqueia nada)
+   Alerta de finalização (23/11/2026): janela grande no centro,
+   com som curto. Fica na tela até a pessoa escolher um botão;
+   dispensada, a mesma demanda não avisa de novo neste navegador.
+   Se o navegador bloquear o som, a janela aparece igual.
+------------------------------------------------------------ */
+var ALERTA_FIM_KEY = "painelAlertaFim";
+var alertaFimFila = [];
+var alertaFimAberto = null;
+var alertaSomCtx = null, alertaSomGer = 0;
+var ALERTA_FIM_ICONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>';
+/* marcas por chave: "p" = aberto e ainda sem resposta, "d" = dispensado; só as de hoje ficam */
+function alertaFimMarcas(){
+  let m = null;
+  try{ m = JSON.parse(localStorage.getItem(ALERTA_FIM_KEY) || "{}"); }catch(e){ m = null; }
+  return (m && typeof m === "object") ? m : {};
+}
+function alertaFimEstado(chave){ const r = alertaFimMarcas()[chave]; return r ? r.s : ""; }
+function alertaFimMarcar(chave, estado){
+  const hoje = agoraBrasilia().data, m = alertaFimMarcas(), limpo = {};
+  Object.keys(m).forEach(k=>{ if(m[k] && m[k].dia === hoje) limpo[k] = m[k]; });
+  limpo[chave] = { s:estado, dia:hoje };
+  try{ localStorage.setItem(ALERTA_FIM_KEY, JSON.stringify(limpo)); }catch(e){}
+}
+function alertaSomContexto(){
+  if(alertaSomCtx) return alertaSomCtx;
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if(!AC) return null;
+  try{ alertaSomCtx = new AC(); }catch(e){ alertaSomCtx = null; }
+  return alertaSomCtx;
+}
+/* o navegador só libera som depois de um clique ou tecla: prepara no primeiro gesto e deixa em pausa */
+function alertaSomPreparar(){
+  window.removeEventListener("pointerdown", alertaSomPreparar, true);
+  window.removeEventListener("keydown", alertaSomPreparar, true);
+  const ctx = alertaSomContexto();
+  if(!ctx) return;
+  try{ ctx.resume().then(()=>{ if(!alertaSomGer) ctx.suspend(); }).catch(()=>{}); }catch(e){}
+}
+window.addEventListener("pointerdown", alertaSomPreparar, true);
+window.addEventListener("keydown", alertaSomPreparar, true);
+function alertaSomTocar(){
+  const ctx = alertaSomContexto();
+  if(!ctx) return;
+  const ger = ++alertaSomGer, t0 = Date.now();
+  let r;
+  try{ r = ctx.resume(); }catch(e){ return; }
+  Promise.resolve(r).then(()=>{
+    /* bloqueado (ou liberado só bem depois): fica sem som, a janela já está na tela */
+    if(ctx.state !== "running" || Date.now() - t0 > 1500){
+      if(ger === alertaSomGer && ctx.state === "running") ctx.suspend().catch(()=>{});
+      return;
+    }
+    const ini = ctx.currentTime + 0.03;
+    [[880, 0], [660, 0.22], [880, 0.5], [660, 0.72]].forEach(([f, t])=>{
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "sine"; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, ini + t);
+      g.gain.exponentialRampToValueAtTime(0.3, ini + t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, ini + t + 0.18);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(ini + t); o.stop(ini + t + 0.2);
+    });
+    setTimeout(()=>{ if(ger === alertaSomGer) ctx.suspend().catch(()=>{}); }, 1400);
+  }).catch(()=>{});
+}
+/* item = { chave, id, demanda, prev, passou } */
+function alertaFimMostrar(item){
+  if(alertaFimAberto){
+    if(alertaFimAberto.chave !== item.chave && !alertaFimFila.some(x=> x.chave === item.chave)) alertaFimFila.push(item);
+    return;
+  }
+  alertaFimMarcar(item.chave, "p");
+  const titulo = item.passou ? "O horário previsto da sua demanda chegou" : "Sua demanda está perto do horário previsto";
+  const fundo = document.createElement("div");
+  fundo.className = "alerta-fim-fundo";
+  fundo.innerHTML = `<div class="alerta-fim" role="alertdialog" aria-modal="true" aria-labelledby="alertaFimTitulo" aria-describedby="alertaFimMsg">
+    <div class="alerta-fim-icone">${ALERTA_FIM_ICONE}</div>
+    <div class="alerta-fim-rotulo">Atenção</div>
+    <h2 id="alertaFimTitulo">${esc(titulo)}</h2>
+    <div class="alerta-fim-demanda"><small>Demanda</small><strong>${esc(item.demanda || "(sem descrição)")}</strong></div>
+    <div class="alerta-fim-hora"><small>Previsto para finalizar às</small><b>${esc(String(item.prev).replace(":", "h"))}</b></div>
+    <p class="alerta-fim-msg" id="alertaFimMsg">Não esqueça de finalizar a demanda e registrar a finalização no painel.</p>
+    <div class="alerta-fim-botoes">
+      <button type="button" class="btn alerta-fim-ir">Ir para Demandas</button>
+      <button type="button" class="btn secondary alerta-fim-fechar">Fechar</button>
+    </div>
+  </div>`;
+  const caixa = fundo.querySelector(".alerta-fim");
+  const btnIr = fundo.querySelector(".alerta-fim-ir");
+  const anterior = document.activeElement;
+  function tecla(e){
+    if(e.key === "Escape"){ e.preventDefault(); e.stopImmediatePropagation(); fechar(false); }
+    else if(e.key === "Tab"){
+      /* o foco não sai da janela enquanto ela está aberta */
+      const bts = [...caixa.querySelectorAll("button")], i = bts.indexOf(document.activeElement);
+      e.preventDefault(); e.stopImmediatePropagation();
+      bts[(i + (e.shiftKey ? -1 : 1) + bts.length) % bts.length].focus();
+    }
+  }
+  function fechar(irDemandas, deOutraAba){
+    window.removeEventListener("keydown", tecla, true);
+    fundo.remove();
+    alertaFimAberto = null;
+    previstoAvisados.add(item.chave);
+    if(!deOutraAba) alertaFimMarcar(item.chave, "d");
+    if(irDemandas) abaAbrir("demandas");
+    else if(anterior && anterior.focus && document.body.contains(anterior)){ try{ anterior.focus({ preventScroll:true }); }catch(e){} }
+    /* próximo da fila, se ainda estiver em andamento e não foi dispensado em outra aba */
+    let prox;
+    while((prox = alertaFimFila.shift())){
+      const d = (state.demandasLog || []).find(x=> x.id === prox.id);
+      if(d && d.status === "Em andamento" && alertaFimEstado(prox.chave) !== "d") break;
+    }
+    if(prox) setTimeout(()=> alertaFimMostrar(prox), 250);
+  }
+  /* clique fora não fecha: a janela chacoalha pedindo uma escolha */
+  fundo.addEventListener("click", e=>{
+    if(e.target !== fundo) return;
+    caixa.classList.remove("chacoalha"); void caixa.offsetWidth; caixa.classList.add("chacoalha");
+  });
+  caixa.addEventListener("animationend", e=>{ if(e.animationName === "alertaChacoalha") caixa.classList.remove("chacoalha"); });
+  btnIr.onclick = ()=> fechar(true);
+  fundo.querySelector(".alerta-fim-fechar").onclick = ()=> fechar(false);
+  /* na janela (antes do document), para o Esc não fechar também outra janela aberta embaixo */
+  window.addEventListener("keydown", tecla, true);
+  document.body.appendChild(fundo);
+  alertaFimAberto = { chave:item.chave, fechar };
+  try{ btnIr.focus({ preventScroll:true }); }catch(e){}
+  alertaSomTocar();
+}
+/* dispensado em outra aba do mesmo navegador: fecha aqui também */
+window.addEventListener("storage", e=>{
+  if(e.key !== ALERTA_FIM_KEY || !alertaFimAberto) return;
+  if(alertaFimEstado(alertaFimAberto.chave) === "d") alertaFimAberto.fechar(false, true);
+});
+
+/* ------------------------------------------------------------
+   Aviso 6 minutos antes do término previsto
 ------------------------------------------------------------ */
 var previstoAvisados = new Set();
 async function avisoPrevisto(){
@@ -5970,14 +6140,20 @@ async function avisoPrevisto(){
     const chave = "previsto:" + d.id + ":" + prev;
     if(previstoAvisados.has(chave)) continue;
     previstoAvisados.add(chave);
+    /* dispensado neste navegador: não volta, nem depois de recarregar */
+    if(alertaFimEstado(chave) === "d") continue;
     const titulo = "Atenção! Sua demanda está prevista para finalizar às " + prev.replace(":", "h")
       + ". Não esqueça de registrar a finalização.";
     /* a chave única do banco garante um aviso só, mesmo com o painel aberto em dois PCs */
     const { error } = await authSb.from("painel_notificacao").insert({ destinatario:authPerfil.user_id,
       tipo:"previsto", titulo, texto:String(d.demanda || "").slice(0, 2000), link:"demandas", chave });
-    if(error){ if(error.code !== "23505") previstoAvisados.delete(chave); continue; }
-    uiToast(titulo, d.demanda, 0, [{ t:"Ir para Demandas", f:()=> abaAbrir("demandas") }]);
-    sinoLer();
+    if(error){
+      if(error.code !== "23505"){ previstoAvisados.delete(chave); continue; }
+      /* já avisado: só reabre se a janela ficou aberta aqui sem resposta e a página recarregou */
+      if(alertaFimEstado(chave) !== "p") continue;
+    }
+    alertaFimMostrar({ chave, id:d.id, demanda:d.demanda, prev, passou: ag.min >= pm });
+    if(!error) sinoLer();
   }
 }
 
