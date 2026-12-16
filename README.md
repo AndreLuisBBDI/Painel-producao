@@ -282,6 +282,7 @@ db/painel_producao_log.sql      log de atividade e presença (append-only)
 db/10_usuarios_permissoes.sql   perfis, funções do auxiliar, atrasadas, ajustes, notificações
 db/11_pedidos_protheus.sql      sincronização da planilha do Protheus
 db/12_bloqueio_anon.sql         fecha a porta para quem não entrou (rodar depois do site no ar)
+db/13_admin_unico_senhas.sql    um admin só; só ele gera senha nova para outra pessoa (mínimo de 12)
 tools/teste-sincronizacao.js    prova da fusão, extraída do próprio index.html
 ```
 

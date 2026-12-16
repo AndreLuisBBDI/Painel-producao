@@ -1007,7 +1007,7 @@ body.papel-auxiliar #tblGrupoMeta input{pointer-events:none;background:transpare
   <!-- =============== USUÁRIOS =============== -->
   <section class="view so-lider" id="view-usuarios">
     <h2 class="section-title">Usuários e permissões</h2>
-    <p class="note" data-resumo="Cada pessoa entra com o próprio e-mail e senha. Só a líder mexe aqui.">Cada pessoa entra com o próprio e-mail e senha, sem senha compartilhada. A <strong>líder</strong> vê tudo, lança, configura, regulariza atrasos e decide os pedidos de ajuste. O <strong>auxiliar</strong> registra, inicia e finaliza as próprias demandas e pede ajuste quando precisa corrigir uma demanda finalizada. Ao criar um acesso, o painel gera uma senha provisória para você passar à pessoa; no primeiro acesso ela cria a dela. Quem já tem conta no painel do abastecimento entra com a mesma senha de lá.</p>
+    <p class="note" data-resumo="Cada pessoa entra com o próprio e-mail e senha. Só a líder mexe aqui.">Cada pessoa entra com o próprio e-mail e senha, sem senha compartilhada. A <strong>líder</strong> vê tudo, lança, configura, regulariza atrasos e decide os pedidos de ajuste. O <strong>auxiliar</strong> registra, inicia e finaliza as próprias demandas e pede ajuste quando precisa corrigir uma demanda finalizada. Ao criar um acesso, o painel gera uma senha provisória para você passar à pessoa; no primeiro acesso ela cria a dela. Depois disso, só o <strong>admin</strong> gera senha nova para outra pessoa. Quem já tem conta no painel do abastecimento entra com a mesma senha de lá e, se esquecer, usa “Esqueci minha senha” na tela de entrada.</p>
     <div class="form-card">
       <div class="form-grid">
         <div class="field field-larga"><label>Pessoa (cadastro da equipe)</label><select id="uNome"></select></div>
@@ -5281,6 +5281,8 @@ var authEntrou = false, authUltimoEmail = "";
 var AUTH_ORIGEM_URL = location.origin + location.pathname;
 
 function ehLider(){ return !!(authPerfil && authPerfil.papel === "lider"); }
+/* admin do painel: um só, marcado pelo banco (db/13). É quem troca a senha dos outros. */
+function ehAdmin(){ return ehLider() && authPerfil.admin === true; }
 function ehAuxiliar(){ return !!(authPerfil && authPerfil.papel !== "lider"); }
 
 /* "agora" sempre no horário de Brasília, seja qual for o relógio do PC */
@@ -5489,7 +5491,7 @@ async function authCarregarPerfil(){
     if(!s){ authTela("login"); return; }
     authToken = s.access_token;
     const { data, error } = await authSb.from("painel_usuario")
-      .select("user_id,email,nome,papel,ativo,trocar_senha").eq("user_id", s.user.id).maybeSingle();
+      .select("user_id,email,nome,papel,ativo,trocar_senha,admin").eq("user_id", s.user.id).maybeSingle();
     if(error) throw error;
     if(!data || !data.ativo){ authTela("semacesso"); return; }
     if(data.trocar_senha){ authPerfilPendente = data; authTela("trocar"); return; }
@@ -5505,7 +5507,7 @@ function authEntrar(p){
   document.getElementById("authOverlay").style.display = "none";
   try{ localStorage.setItem(IDENTIDADE_KEY, p.nome); }catch(e){}
   const chip = document.getElementById("authChip");
-  chip.textContent = primeiroNome(p.nome) + " · " + (p.papel === "lider" ? "Líder" : "Auxiliar");
+  chip.textContent = primeiroNome(p.nome) + " · " + (p.papel !== "lider" ? "Auxiliar" : p.admin ? "Admin" : "Líder");
   chip.title = p.nome + " (" + p.email + ")";
   if(authEntrou){ renderAll(); return; }
   authEntrou = true;
@@ -5581,7 +5583,7 @@ function authTela(modo, msg, recuperacao){
     document.getElementById("authVoltar").onclick = ()=> authTela("login");
   } else if(modo === "trocar"){
     const rec = !!(recuperacao || authRecuperando);
-    c.innerHTML = topo + `<p>${rec ? "Escolha a senha nova." : "Primeiro acesso: troque a senha provisória por uma só sua."} Pelo menos 8 caracteres.</p>
+    c.innerHTML = topo + `<p>${rec ? "Escolha a senha nova." : "Primeiro acesso: troque a senha provisória por uma só sua."} Pelo menos 12 caracteres.</p>
       <form id="authForm">
         <div class="field"><label for="authNova">Senha nova</label><input id="authNova" type="password" autocomplete="new-password" required></div>
         <div class="field"><label for="authConf">Repita a senha</label><input id="authConf" type="password" autocomplete="new-password" required></div>
@@ -5591,7 +5593,7 @@ function authTela(modo, msg, recuperacao){
     document.getElementById("authForm").addEventListener("submit", async e=>{
       e.preventDefault();
       const nova = document.getElementById("authNova").value, conf = document.getElementById("authConf").value;
-      if(nova.length < 8){ authTela("trocar", "A senha precisa de pelo menos 8 caracteres.", rec); return; }
+      if(nova.length < 12){ authTela("trocar", "A senha precisa de pelo menos 12 caracteres.", rec); return; }
       if(nova !== conf){ authTela("trocar", "As duas senhas não são iguais.", rec); return; }
       const b = document.getElementById("authBtn");
       b.disabled = true; b.textContent = "Salvando…";
@@ -5643,7 +5645,7 @@ document.getElementById("btnTrocarSenha").addEventListener("click", ()=>{
     titulo:"Trocar minha senha",
     texto:"Vale para o próximo acesso. Se você usa o mesmo e-mail no painel de abastecimento, a senha de lá muda junto.",
     campos:[
-      { id:"nova", tipo:"password", rotulo:"Senha nova", obrigatorio:true, minimo:8 },
+      { id:"nova", tipo:"password", rotulo:"Senha nova (pelo menos 12 caracteres)", obrigatorio:true, minimo:12 },
       { id:"conf", tipo:"password", rotulo:"Repita a senha", obrigatorio:true }
     ],
     ok:"Trocar",
@@ -6361,14 +6363,14 @@ function renderUsuarios(){
     return `<tr>
       <td class="cel-nome">${esc(u.nome)}${eu ? ` <span class="cel-sub">(você)</span>` : ""}</td>
       <td>${esc(u.email)}</td>
-      <td>${u.papel === "lider" ? "Líder" : "Auxiliar"}</td>
+      <td>${u.papel !== "lider" ? "Auxiliar" : u.admin ? "Admin" : "Líder"}</td>
       <td>${u.ativo ? `<span class="badge good">Ativo</span>` : `<span class="badge bad">Desativado</span>`}${u.trocar_senha ? `<div class="cel-sub">cria a senha no 1º acesso</div>` : ""}</td>
       <td class="nw">${u.ultimo_acesso ? esc(fmtDataHora(u.ultimo_acesso)) : `<span class="cel-sub">nunca entrou</span>`}</td>
       <td><div class="acoes">
-        ${b("papel", u.papel === "lider" ? "Tornar auxiliar" : "Tornar líder")}
-        ${b("ativo", u.ativo ? "Desativar" : "Reativar")}
-        ${u.conta_do_painel ? b("senha", "Nova senha") : ""}
-        ${eu ? "" : b("excluir", "Excluir")}
+        ${u.admin ? "" : b("papel", u.papel === "lider" ? "Tornar auxiliar" : "Tornar líder")}
+        ${u.admin ? "" : b("ativo", u.ativo ? "Desativar" : "Reativar")}
+        ${ehAdmin() && !eu && u.conta_do_painel ? b("senha", "Nova senha") : ""}
+        ${eu || u.admin ? "" : b("excluir", "Excluir")}
       </div></td>
     </tr>`;
   }).join("");
@@ -6399,7 +6401,7 @@ document.getElementById("tblUsuarios").addEventListener("click", async e=>{
         if(error) return erroTexto(error);
       } });
     if(ok) usuariosLer();
-  } else if(acao === "senha"){
+  } else if(acao === "senha" && ehAdmin()){
     const senha = senhaProvisoria();
     const ok = await uiPerguntar({ titulo:"Gerar senha nova?", texto:"A senha atual de " + u.nome + " deixa de valer. No próximo acesso o painel pede para criar uma própria.",
       ok:"Gerar",

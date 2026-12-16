@@ -21,7 +21,9 @@
 -- senão a página antiga, ainda aberta nos PCs, perde a nuvem no meio do dia.
 --
 -- Idempotente: pode rodar de novo.
--- Ordem: 10 → 11 → (contas iniciais) → publicar o painel → 12.
+-- Ordem: 10 → 11 → (contas iniciais) → publicar o painel → 12 → 13.
+-- O 13 troca as regras de senha daqui (só o admin). Rodou o 10 de novo?
+-- Rode o 13 em seguida, senão a líder volta a trocar senha dos outros.
 
 create extension if not exists pgcrypto with schema extensions;
 
@@ -251,7 +253,8 @@ begin
 end $$;
 
 -- A lista sai inteira só para a líder; para os outros, vazia.
-create or replace function public.painel_usuarios_listar()
+drop function if exists public.painel_usuarios_listar();   -- o 13 muda o retorno
+create function public.painel_usuarios_listar()
 returns table (user_id uuid, email text, nome text, papel text, ativo boolean, trocar_senha boolean,
                criado_em timestamptz, ultimo_acesso timestamptz, conta_do_painel boolean)
 language sql stable security definer set search_path = '' as $$
