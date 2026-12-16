@@ -42,7 +42,7 @@ begin
     from public.painel_usuario u join auth.users a on a.id = u.user_id where u.user_id = p_user_id;
   if v_nome is null then raise exception 'Usuário não encontrado.'; end if;
   if v_origem <> 'painel-producao' then
-    raise exception 'Essa conta nasceu no painel de abastecimento. A pessoa usa "Esqueci minha senha" na tela de entrada.';
+    raise exception 'Essa conta nasceu no painel de abastecimento; a senha é trocada lá, na tela Usuários.';
   end if;
   if coalesce(char_length(p_senha),0) < 12 then raise exception 'A senha provisória precisa de pelo menos 12 caracteres.'; end if;
   update auth.users set encrypted_password = extensions.crypt(p_senha, extensions.gen_salt('bf', 10)),
